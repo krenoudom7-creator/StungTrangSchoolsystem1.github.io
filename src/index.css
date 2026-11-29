@@ -1,0 +1,971 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --font-khmer: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --font-english: "Times New Roman", "Time New Roman", Times, serif;
+  --font-battambang: "Khmer OS Battambang", "Battambang", "Times New Roman", Times, serif;
+  --font-moul: "Moul", "Khmer OS Muol", "Khmer OS Muol Light", cursive, serif;
+}
+
+/* ==========================================================================
+   KHMER (KHMER OS BATTAMBANG) & ENGLISH (TIMES NEW ROMAN) TYPOGRAPHY
+   ពុម្ពអក្សរខ្មែរ Khmer OS Battambang និងអក្សរអង់គ្លេស Times New Roman
+   ========================================================================== */
+
+:root {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text-color: #1e293b;
+  --text-muted: #64748b;
+  --primary-color: #1e3a8a;
+  --heading-font: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --glass-blur: 0px;
+  --custom-bg-image: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #0f766e 100%);
+  font-family: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  line-height: 1.8;
+}
+
+html[data-font-size="small"] {
+  font-size: 14px;
+}
+
+html[data-font-size="medium"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+[data-theme="light"] {
+  --bg-color: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text-color: #1e293b;
+  --text-muted: #64748b;
+  --primary-color: #1e3a8a;
+  --heading-font: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --glass-blur: 0px;
+}
+
+[data-theme="dark"] {
+  --bg-color: #0b1120;
+  --card-bg: #111827;
+  --card-border: #1f2937;
+  --text-color: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary-color: #38bdf8;
+  --heading-font: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --glass-blur: 0px;
+}
+
+[data-theme="khmer_heritage"] {
+  --bg-color: #2c1810;
+  --card-bg: #3b2116;
+  --card-border: #6d4226;
+  --text-color: #fef3c7;
+  --text-muted: #fcd34d;
+  --primary-color: #d97706;
+  --heading-font: "Moul", "Khmer OS Muol", "Khmer OS Muol Light", cursive, serif;
+  --glass-blur: 0px;
+}
+
+[data-theme="custom_glass"] {
+  --bg-color: #0f172a;
+  --card-bg: rgba(15, 23, 42, 0.46);
+  --card-border: rgba(255, 255, 255, 0.25);
+  --text-color: #f8fafc;
+  --text-muted: #e2e8f0;
+  --primary-color: #38bdf8;
+  --heading-font: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  --glass-blur: 12px;
+}
+
+html,
+body {
+  font-family: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-khmer,
+.font-sans {
+  font-family: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif !important;
+  line-height: 1.8;
+}
+
+.font-english {
+  font-family: "Times New Roman", "Time New Roman", Times, serif !important;
+}
+
+.font-battambang {
+  font-family: "Khmer OS Battambang", "Battambang", "Times New Roman", Times, serif !important;
+  line-height: 1.8;
+}
+
+.font-moul {
+  font-family: "Moul", "Khmer OS Muol", "Khmer OS Muol Light", cursive, serif !important;
+  line-height: 1.95 !important;
+  padding-top: 0.14em;
+  padding-bottom: 0.16em;
+  display: inline-block;
+}
+
+h1.font-moul,
+h2.font-moul,
+h3.font-moul,
+h4.font-moul,
+div.font-moul,
+p.font-moul {
+  display: block;
+}
+
+/* ==========================================================================
+   KHMER VOWEL & SUBSCRIPT ANTI-CLIPPING GUARD
+   ការពារកុំឱ្យដាច់ស្រៈលើ (ិ ី ឹ ឺ ំ ័ ៊) ឬជើងអក្សរ/ស្រៈក្រោម (ុ ូ ួ ្ក ្រ ្ល)
+   ========================================================================== */
+
+@media screen {
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.85 !important;
+    padding-top: 0.08em;
+    padding-bottom: 0.08em;
+  }
+
+  p, li, label, td, th {
+    line-height: 1.8 !important;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    line-height: 1.75 !important;
+  }
+
+  select {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+  }
+
+  /* Prevent .truncate and .line-clamp-* overflow:hidden from slicing Khmer ascenders/descenders */
+  .truncate {
+    line-height: 1.85 !important;
+    padding-top: 0.12em !important;
+    padding-bottom: 0.14em !important;
+  }
+
+  .line-clamp-1,
+  .line-clamp-2,
+  .line-clamp-3 {
+    line-height: 1.85 !important;
+    padding-top: 0.1em;
+    padding-bottom: 0.12em;
+  }
+
+  /* Override tight line-heights that clip Khmer stacked vowels */
+  .leading-none,
+  .leading-tight,
+  .leading-snug {
+    line-height: 1.75 !important;
+  }
+
+  /* ==========================================================================
+     PC & ANDROID UNIVERSAL SMOOTH SCROLLING (VERTICAL & HORIZONTAL)
+     ធានាថាការអូសលើ-ក្រោម និងឆ្វេង-ស្ដាំ (ទៅមុខ-ថយក្រោយ) ដើររលូនទាំងលើកុំព្យូទ័រ និង Android
+     ========================================================================== */
+  html {
+    -webkit-overflow-scrolling: touch;
+    touch-action: auto !important;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+    touch-action: auto !important;
+  }
+
+  /* Prevent any touch-pan-y utility from blocking horizontal swiping (pan-x) */
+  .touch-pan-y,
+  .touch-pan-x {
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+
+  /* Ensure wide tables and horizontal scroll containers allow both horizontal & vertical panning on Android & PC */
+  .overflow-x-auto,
+  .overflow-y-auto,
+  .overflow-auto {
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-x pan-y pinch-zoom !important;
+  }
+
+  .overflow-x-auto {
+    overflow-x: auto !important;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #94a3b8 #f1f5f9;
+  }
+
+  /* Clear, easy-to-grab scrollbars for PC Mouse & Android visual feedback */
+  .overflow-x-auto::-webkit-scrollbar,
+  .overflow-y-auto::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar-track,
+  .overflow-y-auto::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 9999px;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar-thumb,
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 9999px;
+  }
+
+  .overflow-x-auto::-webkit-scrollbar-thumb:hover,
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  .is-dragging-scroll {
+    cursor: grabbing !important;
+    user-select: none !important;
+  }
+
+  /* Safe area padding for Android gesture navigation bar */
+  .safe-area-bottom {
+    padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* Mobile & Android Specific Compact Scaling & Anti-Lag Rules (<= 768px) */
+@media screen and (max-width: 768px) {
+  html {
+    /* Scale down all rem-based typography, paddings, buttons, cards, and modals proportionally */
+    font-size: 13px !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[data-font-size="small"] {
+    font-size: 11.5px !important;
+  }
+
+  html[data-font-size="medium"] {
+    font-size: 13px !important;
+  }
+
+  html[data-font-size="large"] {
+    font-size: 15px !important;
+  }
+
+  /* Tighter line-height on small mobile screens while still protecting Khmer vowels */
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.65 !important;
+    padding-top: 0.04em;
+    padding-bottom: 0.04em;
+  }
+
+  p, li, label, td, th, button, input, select, textarea {
+    line-height: 1.6 !important;
+  }
+
+  /* Compact table cells so more columns fit on Android screen */
+  table th,
+  table td {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    padding-left: 0.4rem !important;
+    padding-right: 0.4rem !important;
+  }
+
+  /* Disable GPU-heavy backdrop-filter blur on Android except when Custom Glassmorphism theme is explicitly active */
+  html:not([data-theme="custom_glass"]) *,
+  html:not([data-theme="custom_glass"]) *::before,
+  html:not([data-theme="custom_glass"]) *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .animate-rgb-flow,
+  .rgb-glow-border,
+  .rgb-glow-pill,
+  .rgb-text-shimmer,
+  .animate-bell-ring,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  .khmer-pattern-overlay {
+    background-image: none !important;
+  }
+
+  .khmer-kbach-card,
+  .khmer-kbach-header {
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+  }
+
+  .shadow-2xl,
+  .shadow-xl,
+  .shadow-lg {
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* Auto-scale the 1120x792 Honor Certificate preview to fit cleanly inside tablet/large phone screens */
+  .certificate-print-page {
+    zoom: 0.46;
+  }
+}
+
+/* Extra-Compact Scaling for Standard Android Phones (<= 480px) */
+@media screen and (max-width: 480px) {
+  html {
+    font-size: 12px !important;
+  }
+
+  html[data-font-size="small"] {
+    font-size: 11px !important;
+  }
+
+  html[data-font-size="medium"] {
+    font-size: 12px !important;
+  }
+
+  html[data-font-size="large"] {
+    font-size: 14px !important;
+  }
+
+  /* Fit the 1120px wide certificate cleanly inside a 360px-412px Android phone screen without horizontal scroll */
+  .certificate-print-page {
+    zoom: 0.31;
+  }
+}
+
+/* ==========================================================================
+   TRADITIONAL KHMER KBACH ORNAMENTAL STYLING (រចនាបថក្បាច់ខ្មែរ)
+   ========================================================================== */
+
+.khmer-kbach-card {
+  position: relative;
+  border: 1.5px solid rgba(245, 158, 11, 0.38);
+  box-shadow: 0 4px 20px -4px rgba(30, 58, 138, 0.08), inset 0 0 0 2px rgba(254, 243, 199, 0.45);
+}
+
+.khmer-kbach-header {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 55%, #fef3c7 100%);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 6px 24px -6px rgba(180, 83, 9, 0.12), inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.khmer-pattern-overlay {
+  background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(30, 58, 138, 0.07) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+/* ==========================================================================
+   DYNAMIC RGB LIGHTING & BELL ANIMATIONS
+   ភ្លើង RGB ចលនាហូរសក្ដានុពល និងចលនាកណ្ដឹងរោទ៍ជូនដំណឹង
+   ========================================================================== */
+
+@keyframes rgb-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-rgb-flow {
+  background-size: 300% 300%;
+  animation: rgb-flow 5s ease infinite;
+}
+
+.rgb-glow-border {
+  position: relative;
+  background: linear-gradient(90deg, #ff0077, #7928ca, #0070f3, #00dfd8, #00ff88, #ffb700, #ff0077);
+  background-size: 400% 400%;
+  animation: rgb-flow 6s linear infinite;
+  padding: 3px;
+  border-radius: 1.5rem;
+  box-shadow: 0 0 25px rgba(121, 40, 202, 0.25), 0 0 40px rgba(0, 112, 243, 0.15);
+}
+
+.rgb-glow-pill {
+  position: relative;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b, #10b981, #3b82f6);
+  background-size: 300% 300%;
+  animation: rgb-flow 4s ease infinite;
+}
+
+.rgb-text-shimmer {
+  background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6, #fbbf24, #34d399, #60a5fa);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rgb-flow 5s ease infinite;
+}
+
+@keyframes bell-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15%, 45% {
+    transform: rotate(18deg);
+  }
+  30%, 60% {
+    transform: rotate(-18deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+
+.animate-bell-ring {
+  animation: bell-ring 1.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* ==========================================================================
+   MENU RGB LIGHTING & SMOOTH WORKSPACE ANIMATIONS
+   ភ្លើង RGB តំបន់ម៉ឺនុយ និងចលនារលូនពេលផ្លាស់ប្តូរទំព័រ
+   ========================================================================== */
+
+@keyframes rgb-vertical-flow {
+  0% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 100%;
+  }
+  100% {
+    background-position: 50% 0%;
+  }
+}
+
+.rgb-menu-edge {
+  background: linear-gradient(180deg, #ff0077, #7928ca, #0070f3, #00dfd8, #10b981, #f59e0b, #ff0077);
+  background-size: 100% 300%;
+  animation: rgb-vertical-flow 5s linear infinite;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+
+.rgb-menu-strip {
+  background: linear-gradient(90deg, #ff0077, #7928ca, #0070f3, #00dfd8, #10b981, #f59e0b, #ff0077);
+  background-size: 300% 100%;
+  animation: rgb-flow 4.5s linear infinite;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+}
+
+.rgb-menu-frame {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 0.85rem;
+  background: linear-gradient(125deg, #ff0077, #8b5cf6, #0070f3, #00dfd8, #10b981, #fbbf24, #ff0077);
+  background-size: 300% 300%;
+  animation: rgb-flow 5.5s ease infinite;
+  box-shadow: 0 0 18px -4px rgba(59, 130, 246, 0.45);
+}
+
+.rgb-active-nav {
+  position: relative;
+  background: linear-gradient(110deg, #fbbf24, #f59e0b, #fde047, #f59e0b);
+  background-size: 220% 220%;
+  animation: rgb-flow 4s ease infinite;
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.35),
+    0 0 16px -2px rgba(251, 191, 36, 0.55),
+    0 0 24px -4px rgba(56, 189, 248, 0.4);
+}
+
+.rgb-nav-item-glow {
+  position: relative;
+}
+
+.rgb-nav-item-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 0.55rem;
+  padding: 1.5px;
+  background: linear-gradient(90deg, #ff0077, #8b5cf6, #0070f3, #00dfd8, #10b981, #f59e0b, #ff0077);
+  background-size: 300% 300%;
+  animation: rgb-flow 4s linear infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.rgb-nav-item-glow:hover::before,
+.rgb-nav-item-glow.is-rgb-always::before {
+  opacity: 0.9;
+}
+
+@keyframes tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-enter {
+  animation: tab-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes menu-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-menu-expand {
+  animation: menu-expand 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-slide-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rgb-flow,
+  .rgb-glow-border,
+  .rgb-glow-pill,
+  .rgb-text-shimmer,
+  .rgb-menu-edge,
+  .rgb-menu-strip,
+  .rgb-menu-frame,
+  .rgb-active-nav,
+  .rgb-nav-item-glow::before,
+  .animate-bell-ring,
+  .animate-tab-enter,
+  .animate-menu-expand,
+  .animate-drawer-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   ABA-STYLE THEME ENGINE SURFACES (SCREEN ONLY — PRINT SAFE)
+   ការអនុវត្តផ្ទៃខាងក្រោយ ប្រអប់ អក្សរ និង Glassmorphism សម្រាប់រចនាប័ទ្មទាំង ៤ ម៉ូដ
+   ========================================================================== */
+
+@media screen {
+  .app-theme-shell {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  [data-theme="custom_glass"] .app-theme-shell {
+    background-image: var(--custom-bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  /* Surface & Card Styling for Dark, Khmer Heritage, and Custom Glass Themes */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"]) .app-theme-shell header.app-header {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text-color) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+
+  /* Neutral light cards, dropdowns, and buttons in both Header and Main */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-white, .bg-white\/95, .bg-white\/90, .bg-slate-50, .bg-slate-50\/70, .bg-slate-50\/60, .bg-slate-50\/50, .bg-slate-100, .bg-slate-100\/90, .bg-slate-200\/80, .bg-gray-50, .bg-gray-100):not(.no-theme-override) {
+    background-color: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text-color) !important;
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+
+  /* Pastel tinted buttons & cards (blue-50, amber-50, emerald-50, indigo-50, rose-50, etc.) */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-blue-50, .bg-blue-50\/60, .bg-blue-50\/70, .bg-blue-100, .bg-sky-50, .bg-sky-100):not(.no-theme-override) {
+    background-color: rgba(30, 58, 138, 0.36) !important;
+    border-color: rgba(96, 165, 250, 0.38) !important;
+    color: var(--text-color) !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-indigo-50, .bg-indigo-50\/70, .bg-indigo-100, .bg-purple-50, .bg-purple-100):not(.no-theme-override) {
+    background-color: rgba(67, 56, 202, 0.34) !important;
+    border-color: rgba(129, 140, 248, 0.38) !important;
+    color: var(--text-color) !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-emerald-50, .bg-emerald-50\/70, .bg-emerald-100, .bg-teal-50, .bg-green-50):not(.no-theme-override) {
+    background-color: rgba(6, 95, 70, 0.38) !important;
+    border-color: rgba(52, 211, 153, 0.38) !important;
+    color: var(--text-color) !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-amber-50, .bg-amber-50\/70, .bg-amber-100, .bg-yellow-50, .bg-orange-50):not(.no-theme-override) {
+    background-color: rgba(146, 64, 14, 0.42) !important;
+    border-color: rgba(251, 191, 36, 0.42) !important;
+    color: #fef3c7 !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.bg-rose-50, .bg-rose-50\/70, .bg-rose-100, .bg-red-50):not(.no-theme-override) {
+    background-color: rgba(136, 19, 55, 0.42) !important;
+    border-color: rgba(251, 113, 133, 0.42) !important;
+    color: #ffe4e6 !important;
+  }
+
+  [data-theme="custom_glass"] .app-theme-shell aside {
+    background-color: rgba(15, 23, 42, 0.72) !important;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  [data-theme="khmer_heritage"] .app-theme-shell aside {
+    background-color: #24120b !important;
+    border-color: #6d4226 !important;
+  }
+
+  /* High-Contrast Typography in Dark / Heritage / Glass Themes */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-slate-900, .text-slate-800, .text-blue-950, .text-slate-700, .text-blue-900, .text-blue-800, .text-blue-700, .text-amber-950, .text-amber-900):not(.no-theme-override) {
+    color: var(--text-color) !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-slate-600, .text-slate-500):not(.no-theme-override) {
+    color: var(--text-muted) !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-amber-800, .text-amber-700):not(.no-theme-override) {
+    color: #fbbf24 !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-emerald-800, .text-emerald-700):not(.no-theme-override) {
+    color: #6ee7b7 !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-indigo-800, .text-indigo-700):not(.no-theme-override) {
+    color: #a5b4fc !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(.text-rose-800, .text-rose-700):not(.no-theme-override) {
+    color: #fda4af !important;
+  }
+
+  /* Form controls & kbd shortcuts inside themed pages */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    .app-theme-shell
+    :is(header.app-header, main)
+    :is(input, select, textarea, kbd):not(.no-theme-override) {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+    color: var(--text-color) !important;
+    border-color: var(--card-border) !important;
+  }
+
+  /* Khmer Heritage: Moul heading typography & Royal Gold (#d97706) accents */
+  [data-theme="khmer_heritage"] .app-theme-shell :is(h1, h2, h3, h4):not(.no-theme-override) {
+    font-family: var(--heading-font) !important;
+    color: #fbbf24 !important;
+  }
+
+  [data-theme="khmer_heritage"] .app-theme-shell .bg-blue-900:not(.no-theme-override) {
+    background-color: var(--primary-color) !important;
+    border-color: #f59e0b !important;
+  }
+
+  /* Preserve crisp dark-on-light readability inside Official Khmer Tables */
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    table:not(.annual-print-table):not(.no-official-table)
+    :is(th, td, .text-slate-900, .text-slate-800, .text-blue-950, .text-slate-700, .text-slate-600, .text-slate-500, .text-blue-900, .text-blue-800) {
+    color: #0f172a !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    table:not(.annual-print-table):not(.no-official-table)
+    :is(tbody, td, .bg-white) {
+    background-color: #ffffff !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    table:not(.annual-print-table):not(.no-official-table)
+    .bg-emerald-100 {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    table:not(.annual-print-table):not(.no-official-table)
+    .bg-amber-100 {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+  }
+
+  :is([data-theme="dark"], [data-theme="khmer_heritage"], [data-theme="custom_glass"])
+    table:not(.annual-print-table):not(.no-official-table)
+    .bg-rose-100 {
+    background-color: #ffe4e6 !important;
+    color: #9f1239 !important;
+  }
+}
+
+/* ==========================================================================
+   UNIFIED OFFICIAL KHMER TABLE STYLING (រចនាបថតារាងផ្លូវការ លឿង-ខៀវ និងស៊ុមខ្មៅ)
+   Applies consistently across Attendance, Exam, Executive & Management tables
+   (Excludes .annual-print-table which uses the black-and-white annual template)
+   ========================================================================== */
+
+table:not(.annual-print-table):not(.no-official-table) {
+  border-collapse: collapse !important;
+  border: 1px solid #000000 !important;
+  background-color: #ffffff;
+  color: #000000;
+}
+
+table:not(.annual-print-table):not(.no-official-table) th,
+table:not(.annual-print-table):not(.no-official-table) td {
+  border: 1px solid #000000 !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+table:not(.annual-print-table):not(.no-official-table) thead > tr:first-child > th {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+table:not(.annual-print-table):not(.no-official-table) thead > tr:nth-child(n + 2) > th {
+  background-color: #d9e1f2 !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+}
+
+@media screen {
+  table:not(.annual-print-table):not(.no-official-table) tbody > tr:hover {
+    background-color: rgba(254, 249, 195, 0.35);
+  }
+}
+
+/* ==========================================================================
+   OFFICIAL A4 PRINT STYLESHEET
+   ធានាថាពេលបោះពុម្ព (Print) ចេញតែសន្លឹករបាយការណ៍ A4 ប៉ុណ្ណោះ
+   លាក់ក្បាលទំព័រ Header, Sidebar, Navigation, Buttons ទាំងអស់
+   ========================================================================== */
+
+@media print {
+  /* 1. Hide all website chrome, headers, navigation, buttons, and popups */
+  header,
+  nav,
+  aside,
+  footer,
+  button,
+  input,
+  select,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  /* 2. When the official print modal is active (mounted via createPortal on document.body), hide #root */
+  body.modal-print-active #root,
+  body.modal-print-active .no-print {
+    display: none !important;
+  }
+
+  /* 3. Reset document canvas to clean white A4 paper */
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+    font-size: 11pt !important;
+    font-family: "Times New Roman", "Time New Roman", "Khmer OS Battambang", "Battambang", Times, serif !important;
+  }
+
+  /* 4. Flatten modal overlay into normal print flow */
+  #official-print-modal-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #official-print-modal-card {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: block !important;
+  }
+
+  #official-print-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 auto !important;
+    padding: 8mm 10mm !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .print-card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px !important;
+    justify-items: center !important;
+    align-items: start !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 4px 0 !important;
+  }
+
+  .print-card-grid-portrait {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 12px !important;
+    justify-items: center !important;
+    align-items: start !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 4px 0 !important;
+  }
+
+  .print-card-item {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    box-shadow: none !important;
+    border: 1.5px solid #94a3b8 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* 5. A4 Page format & clean margins */
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+
+  /* 6. Ensure high-fidelity color printing for school seal and official stamps */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Avoid awkward page breaks inside table rows and signatures */
+  tr, td, th {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  .signature-block {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-page-break {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+}

@@ -1,0 +1,702 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Deny Catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          (request.auth.token.email == 'krenoudom7@gmail.com' || request.auth.token.email == 'sofymaradin@gmail.com') &&
+          request.auth.token.email_verified == true
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Entity Validators
+    function isValidUser(data) {
+      return data.keys().hasAll(['id', 'email', 'name', 'role']) &&
+             data.keys().hasOnly(['id', 'email', 'name', 'role', 'username', 'password', 'phone', 'avatar', 'status', 'createdAt', 'associatedId', 'assignedClassIds', 'assignedSubjectIds']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.email is string && data.email.size() <= 256 &&
+             data.name is string && data.name.size() <= 256 &&
+             data.role in ['admin', 'director', 'teacher', 'student', 'parent'] &&
+             (!('username' in data) || (data.username is string && data.username.size() <= 64)) &&
+             (!('password' in data) || (data.password is string && data.password.size() <= 128)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 64)) &&
+             (!('avatar' in data) || (data.avatar is string && data.avatar.size() <= 1048576)) &&
+             (!('status' in data) || data.status in ['active', 'inactive']) &&
+             (!('associatedId' in data) || (data.associatedId is string && data.associatedId.size() <= 128)) &&
+             (!('assignedClassIds' in data) || (data.assignedClassIds is list && data.assignedClassIds.size() <= 50)) &&
+             (!('assignedSubjectIds' in data) || (data.assignedSubjectIds is list && data.assignedSubjectIds.size() <= 50)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidStudent(data) {
+      return data.keys().hasAll(['id', 'studentId', 'khmerName', 'gender', 'classId', 'status']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 64 &&
+             data.khmerName is string && data.khmerName.size() <= 256 &&
+             data.gender in ['ប្រុស', 'ស្រី'] &&
+             data.classId is string && data.classId.size() <= 64 &&
+             data.status in ['កំពុងសិក្សា', 'ផ្អាកការសិក្សា', 'បោះបង់', 'បញ្ចប់ការសិក្សា'] &&
+             (!('latinName' in data) || (data.latinName is string && data.latinName.size() <= 256)) &&
+             (!('dob' in data) || (data.dob is string && data.dob.size() <= 64)) &&
+             (!('pob' in data) || (data.pob is string && data.pob.size() <= 1024)) &&
+             (!('address' in data) || (data.address is string && data.address.size() <= 1024)) &&
+             (!('phone' in data) || (data.phone is string && data.phone.size() <= 64)) &&
+             (!('parentName' in data) || (data.parentName is string && data.parentName.size() <= 256)) &&
+             (!('parentPhone' in data) || (data.parentPhone is string && data.parentPhone.size() <= 64)) &&
+             (!('parentRelationship' in data) || (data.parentRelationship is string && data.parentRelationship.size() <= 128)) &&
+             (!('photo' in data) || (data.photo is string && data.photo.size() <= 1048576)) &&
+             (!('enrollmentYear' in data) || (data.enrollmentYear is string && data.enrollmentYear.size() <= 64));
+    }
+
+    function isValidTeacher(data) {
+      return data.keys().hasAll(['id', 'teacherId', 'name', 'gender', 'phone', 'status']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.teacherId is string && data.teacherId.size() <= 64 &&
+             data.name is string && data.name.size() <= 256 &&
+             data.gender in ['ប្រុស', 'ស្រី'] &&
+             data.phone is string && data.phone.size() <= 64 &&
+             data.status in ['កំពុងបង្រៀន', 'សម្រាកព្យាបាល', 'ផ្ទេរចេញ', 'ចូលនិវត្តន៍'] &&
+             (!('dob' in data) || (data.dob is string && data.dob.size() <= 64)) &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 256)) &&
+             (!('address' in data) || (data.address is string && data.address.size() <= 1024)) &&
+             (!('degree' in data) || (data.degree is string && data.degree.size() <= 256)) &&
+             (!('photo' in data) || (data.photo is string && data.photo.size() <= 1048576)) &&
+             (!('joinDate' in data) || (data.joinDate is string && data.joinDate.size() <= 64)) &&
+             (!('assignedClassId' in data) || (data.assignedClassId is string && data.assignedClassId.size() <= 64)) &&
+             (!('subjects' in data) || (data.subjects is list && data.subjects.size() <= 20));
+    }
+
+    function isValidClass(data) {
+      return data.keys().hasAll(['id', 'name', 'gradeLevel', 'educationLevel', 'academicYearId']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.name is string && data.name.size() <= 128 &&
+             data.gradeLevel is string && data.gradeLevel.size() <= 64 &&
+             data.educationLevel in ['kindergarten', 'primary', 'secondary', 'high_school', 'university'] &&
+             data.academicYearId is string && data.academicYearId.size() <= 64 &&
+             (!('roomNumber' in data) || (data.roomNumber is string && data.roomNumber.size() <= 32)) &&
+             (!('homeroomTeacherId' in data) || (data.homeroomTeacherId is string && data.homeroomTeacherId.size() <= 64)) &&
+             (!('homeroomTeacherName' in data) || (data.homeroomTeacherName is string && data.homeroomTeacherName.size() <= 128)) &&
+             (!('maxCapacity' in data) || (data.maxCapacity is number && data.maxCapacity >= 0 && data.maxCapacity <= 200)) &&
+             (!('currentStudentCount' in data) || (data.currentStudentCount is number && data.currentStudentCount >= 0));
+    }
+
+    function isValidAttendanceRecord(data) {
+      return data.keys().hasAll(['id', 'sessionId', 'studentId', 'classId', 'date', 'status', 'recordedBy']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.sessionId is string && data.sessionId.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.classId is string && data.classId.size() <= 64 &&
+             data.date is string && data.date.size() <= 32 &&
+             data.status in ['present', 'absent_permission', 'absent_no_permission', 'late', 'early_leave'] &&
+             data.recordedBy is string && data.recordedBy.size() <= 128 &&
+             (!('studentName' in data) || (data.studentName is string && data.studentName.size() <= 128)) &&
+             (!('reason' in data) || (data.reason is string && data.reason.size() <= 256)) &&
+             (!('recordedByName' in data) || (data.recordedByName is string && data.recordedByName.size() <= 128)) &&
+             (!('subjectId' in data) || (data.subjectId is string && data.subjectId.size() <= 64)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidExamResult(data) {
+      return data.keys().hasAll(['id', 'examId', 'studentId', 'classId', 'totalScore', 'average']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.examId is string && data.examId.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.classId is string && data.classId.size() <= 64 &&
+             data.totalScore is number && data.totalScore >= 0 &&
+             data.average is number && data.average >= 0 &&
+             (!('studentName' in data) || (data.studentName is string && data.studentName.size() <= 128)) &&
+             (!('rank' in data) || (data.rank is number && data.rank >= 0)) &&
+             (!('gradeLetter' in data) || (data.gradeLetter is string && data.gradeLetter.size() <= 64)) &&
+             (!('remarks' in data) || (data.remarks is string && data.remarks.size() <= 256)) &&
+             (!('scores' in data) || (data.scores is map));
+    }
+
+    function isValidEnrollmentHistory(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentName', 'fromClassId', 'toClassId', 'action', 'date', 'recordedBy']) &&
+             data.keys().hasOnly(['id', 'studentId', 'studentCode', 'studentName', 'academicYearId', 'academicYearName', 'fromClassId', 'fromClassName', 'toClassId', 'toClassName', 'action', 'date', 'averageScore', 'destinationSchool', 'remarks', 'recordedBy']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.fromClassId is string && data.fromClassId.size() <= 64 &&
+             data.toClassId is string && data.toClassId.size() <= 64 &&
+             data.action in ['promoted', 'retained', 'graduated', 'transferred_out', 'transferred_in'] &&
+             data.date is string && data.date.size() <= 32 &&
+             data.recordedBy is string && data.recordedBy.size() <= 128 &&
+             (!('studentCode' in data) || (data.studentCode is string && data.studentCode.size() <= 64)) &&
+             (!('academicYearId' in data) || (data.academicYearId is string && data.academicYearId.size() <= 64)) &&
+             (!('academicYearName' in data) || (data.academicYearName is string && data.academicYearName.size() <= 64)) &&
+             (!('fromClassName' in data) || (data.fromClassName is string && data.fromClassName.size() <= 128)) &&
+             (!('toClassName' in data) || (data.toClassName is string && data.toClassName.size() <= 256)) &&
+             (!('averageScore' in data) || data.averageScore is number) &&
+             (!('destinationSchool' in data) || (data.destinationSchool is string && data.destinationSchool.size() <= 256)) &&
+             (!('remarks' in data) || (data.remarks is string && data.remarks.size() <= 512));
+    }
+
+    function isValidTeacherAttendance(data) {
+      return data.keys().hasAll(['id', 'teacherId', 'teacherName', 'date', 'session', 'status', 'hoursTaught', 'recordedBy']) &&
+             data.keys().hasOnly(['id', 'teacherId', 'teacherName', 'date', 'session', 'status', 'hoursTaught', 'substituteTeacherId', 'substituteTeacherName', 'classId', 'className', 'notes', 'recordedBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.teacherId is string && data.teacherId.size() <= 128 &&
+             data.teacherName is string && data.teacherName.size() <= 256 &&
+             data.date is string && data.date.size() <= 32 &&
+             data.session in ['ព្រឹក', 'រសៀល', 'ពេញមួយថ្ងៃ'] &&
+             data.status in ['present', 'late', 'absent_permission', 'absent_no_permission', 'mission'] &&
+             data.hoursTaught is number && data.hoursTaught >= 0 && data.hoursTaught <= 24 &&
+             data.recordedBy is string && data.recordedBy.size() <= 128 &&
+             (!('substituteTeacherId' in data) || (data.substituteTeacherId is string && data.substituteTeacherId.size() <= 128)) &&
+             (!('substituteTeacherName' in data) || (data.substituteTeacherName is string && data.substituteTeacherName.size() <= 256)) &&
+             (!('classId' in data) || (data.classId is string && data.classId.size() <= 64)) &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 512)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidSchoolHoliday(data) {
+      return data.keys().hasAll(['id', 'title', 'startDate', 'endDate', 'type']) &&
+             data.keys().hasOnly(['id', 'title', 'startDate', 'endDate', 'type', 'description']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.startDate is string && data.startDate.size() <= 32 &&
+             data.endDate is string && data.endDate.size() <= 32 &&
+             data.type in ['national', 'school', 'exam_break'] &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 512));
+    }
+
+    function isValidLeaveRequest(data) {
+      return data.keys().hasAll(['id', 'requesterType', 'requesterId', 'requesterName', 'startDate', 'endDate', 'totalDays', 'reason', 'status']) &&
+             data.keys().hasOnly(['id', 'requesterType', 'requesterId', 'requesterName', 'classOrDept', 'startDate', 'endDate', 'totalDays', 'reason', 'status', 'reviewedBy', 'reviewedAt', 'reviewNote', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.requesterType in ['student', 'teacher'] &&
+             data.requesterId is string && data.requesterId.size() <= 128 &&
+             data.requesterName is string && data.requesterName.size() <= 256 &&
+             data.startDate is string && data.startDate.size() <= 32 &&
+             data.endDate is string && data.endDate.size() <= 32 &&
+             data.totalDays is number && data.totalDays >= 1 && data.totalDays <= 365 &&
+             data.reason is string && data.reason.size() <= 512 &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             (!('classOrDept' in data) || (data.classOrDept is string && data.classOrDept.size() <= 128)) &&
+             (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+             (!('reviewedAt' in data) || (data.reviewedAt is string && data.reviewedAt.size() <= 64)) &&
+             (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 256)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidLibraryBook(data) {
+      return data.keys().hasAll(['id', 'code', 'title', 'category', 'totalCopies', 'availableCopies']) &&
+             data.keys().hasOnly(['id', 'code', 'title', 'author', 'category', 'gradeLevel', 'totalCopies', 'availableCopies', 'shelfLocation']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.code is string && data.code.size() <= 64 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.category in ['textbook', 'reference', 'literature', 'science', 'equipment'] &&
+             data.totalCopies is number && data.totalCopies >= 0 && data.totalCopies <= 10000 &&
+             data.availableCopies is number && data.availableCopies >= 0 && data.availableCopies <= data.totalCopies &&
+             (!('author' in data) || (data.author is string && data.author.size() <= 256)) &&
+             (!('gradeLevel' in data) || (data.gradeLevel is string && data.gradeLevel.size() <= 64)) &&
+             (!('shelfLocation' in data) || (data.shelfLocation is string && data.shelfLocation.size() <= 128));
+    }
+
+    function isValidBorrowRecord(data) {
+      return data.keys().hasAll(['id', 'bookId', 'bookTitle', 'borrowerType', 'borrowerId', 'borrowerName', 'borrowDate', 'dueDate', 'quantity', 'status']) &&
+             data.keys().hasOnly(['id', 'bookId', 'bookTitle', 'borrowerType', 'borrowerId', 'borrowerName', 'className', 'borrowDate', 'dueDate', 'returnDate', 'quantity', 'status', 'notes']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.bookId is string && data.bookId.size() <= 128 &&
+             data.bookTitle is string && data.bookTitle.size() <= 256 &&
+             data.borrowerType in ['student', 'teacher'] &&
+             data.borrowerId is string && data.borrowerId.size() <= 128 &&
+             data.borrowerName is string && data.borrowerName.size() <= 256 &&
+             data.borrowDate is string && data.borrowDate.size() <= 32 &&
+             data.dueDate is string && data.dueDate.size() <= 32 &&
+             data.quantity is number && data.quantity >= 1 && data.quantity <= 200 &&
+             data.status in ['borrowed', 'returned', 'overdue', 'lost'] &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('returnDate' in data) || (data.returnDate is string && data.returnDate.size() <= 32)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 256));
+    }
+
+    function isValidExamRoomPlan(data) {
+      return data.keys().hasAll(['id', 'examId', 'examTitle', 'roomName', 'gradeLevel', 'seatsPerRoom', 'examDate', 'seats']) &&
+             data.keys().hasOnly(['id', 'examId', 'examTitle', 'roomName', 'gradeLevel', 'seatsPerRoom', 'proctorNames', 'examDate', 'seats', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.examId is string && data.examId.size() <= 128 &&
+             data.examTitle is string && data.examTitle.size() <= 256 &&
+             data.roomName is string && data.roomName.size() <= 128 &&
+             data.gradeLevel is string && data.gradeLevel.size() <= 64 &&
+             data.seatsPerRoom is number && data.seatsPerRoom >= 1 && data.seatsPerRoom <= 100 &&
+             data.examDate is string && data.examDate.size() <= 32 &&
+             data.seats is list && data.seats.size() <= 100 &&
+             (!('proctorNames' in data) || (data.proctorNames is list && data.proctorNames.size() <= 10)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidVerificationRecord(data) {
+      return data.keys().hasAll(['id', 'verifyCode', 'docType', 'subjectId', 'subjectCode', 'subjectName', 'title', 'issuedDate', 'status']) &&
+             data.keys().hasOnly(['id', 'verifyCode', 'docType', 'subjectId', 'subjectCode', 'subjectName', 'latinName', 'gender', 'classOrRole', 'academicYear', 'title', 'refNumber', 'extraInfo', 'issuedDate', 'issuedBy', 'signature', 'status', 'createdAt', 'revokedAt', 'revokedBy']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.verifyCode is string && data.verifyCode.size() >= 4 && data.verifyCode.size() <= 96 &&
+             data.docType in ['student_id', 'teacher_id', 'study_certificate', 'transfer_certificate', 'honor_certificate'] &&
+             data.subjectId is string && data.subjectId.size() <= 128 &&
+             data.subjectCode is string && data.subjectCode.size() <= 64 &&
+             data.subjectName is string && data.subjectName.size() <= 256 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.issuedDate is string && data.issuedDate.size() <= 32 &&
+             data.status in ['valid', 'revoked'] &&
+             (!('latinName' in data) || (data.latinName is string && data.latinName.size() <= 256)) &&
+             (!('gender' in data) || (data.gender is string && data.gender.size() <= 32)) &&
+             (!('classOrRole' in data) || (data.classOrRole is string && data.classOrRole.size() <= 256)) &&
+             (!('academicYear' in data) || (data.academicYear is string && data.academicYear.size() <= 64)) &&
+             (!('refNumber' in data) || (data.refNumber is string && data.refNumber.size() <= 64)) &&
+             (!('extraInfo' in data) || (data.extraInfo is string && data.extraInfo.size() <= 512)) &&
+             (!('issuedBy' in data) || (data.issuedBy is string && data.issuedBy.size() <= 128)) &&
+             (!('signature' in data) || (data.signature is string && data.signature.size() <= 128)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64)) &&
+             (!('revokedAt' in data) || (data.revokedAt is string && data.revokedAt.size() <= 64)) &&
+             (!('revokedBy' in data) || (data.revokedBy is string && data.revokedBy.size() <= 128));
+    }
+
+    function isValidAnnouncement(data) {
+      return data.keys().hasAll(['id', 'title', 'content', 'category', 'audience', 'publishDate', 'authorName']) &&
+             data.keys().hasOnly(['id', 'title', 'content', 'category', 'audience', 'isPinned', 'publishDate', 'expiryDate', 'authorId', 'authorName', 'sentToTelegram', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.content is string && data.content.size() <= 2048 &&
+             data.category in ['general', 'exam', 'meeting', 'event', 'urgent'] &&
+             data.audience in ['all', 'teachers', 'students_parents'] &&
+             data.publishDate is string && data.publishDate.size() <= 32 &&
+             data.authorName is string && data.authorName.size() <= 256 &&
+             (!('isPinned' in data) || data.isPinned is bool) &&
+             (!('expiryDate' in data) || (data.expiryDate is string && data.expiryDate.size() <= 32)) &&
+             (!('authorId' in data) || (data.authorId is string && data.authorId.size() <= 128)) &&
+             (!('sentToTelegram' in data) || data.sentToTelegram is bool) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidScholarshipRecord(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentName', 'scholarshipType', 'donorName', 'aidDetails', 'disbursedDate', 'status']) &&
+             data.keys().hasOnly(['id', 'studentId', 'studentCode', 'studentName', 'className', 'academicYear', 'scholarshipType', 'donorName', 'aidDetails', 'amountRiel', 'disbursedDate', 'status', 'notes', 'recordedBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.scholarshipType in ['moeys_poor', 'donor_cash', 'bicycle_kit', 'uniform_books', 'excellence_grant'] &&
+             data.donorName is string && data.donorName.size() <= 256 &&
+             data.aidDetails is string && data.aidDetails.size() <= 512 &&
+             data.disbursedDate is string && data.disbursedDate.size() <= 32 &&
+             data.status in ['active', 'disbursed', 'completed', 'suspended'] &&
+             (!('studentCode' in data) || (data.studentCode is string && data.studentCode.size() <= 64)) &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('academicYear' in data) || (data.academicYear is string && data.academicYear.size() <= 64)) &&
+             (!('amountRiel' in data) || (data.amountRiel is number && data.amountRiel >= 0 && data.amountRiel <= 100000000)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 512)) &&
+             (!('recordedBy' in data) || (data.recordedBy is string && data.recordedBy.size() <= 128)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidParentTeacherMeeting(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentName', 'parentName', 'teacherName', 'meetingDate', 'topic', 'status']) &&
+             data.keys().hasOnly(['id', 'studentId', 'studentName', 'className', 'parentName', 'teacherId', 'teacherName', 'meetingDate', 'meetingTime', 'topic', 'summaryNotes', 'actionItems', 'status', 'createdBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.parentName is string && data.parentName.size() <= 256 &&
+             data.teacherName is string && data.teacherName.size() <= 256 &&
+             data.meetingDate is string && data.meetingDate.size() <= 32 &&
+             data.topic is string && data.topic.size() <= 256 &&
+             data.status in ['scheduled', 'completed', 'cancelled'] &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('teacherId' in data) || (data.teacherId is string && data.teacherId.size() <= 128)) &&
+             (!('meetingTime' in data) || (data.meetingTime is string && data.meetingTime.size() <= 32)) &&
+             (!('summaryNotes' in data) || (data.summaryNotes is string && data.summaryNotes.size() <= 1024)) &&
+             (!('actionItems' in data) || (data.actionItems is string && data.actionItems.size() <= 512)) &&
+             (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidGradeAppealRequest(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentName', 'examId', 'subjectId', 'currentScore', 'reason', 'status']) &&
+             data.keys().hasOnly(['id', 'studentId', 'studentCode', 'studentName', 'className', 'examId', 'examTitle', 'subjectId', 'subjectName', 'currentScore', 'expectedScore', 'reason', 'status', 'reviewedBy', 'reviewNote', 'reviewedAt', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.examId is string && data.examId.size() <= 128 &&
+             data.subjectId is string && data.subjectId.size() <= 128 &&
+             data.currentScore is number && data.currentScore >= 0 && data.currentScore <= 200 &&
+             data.reason is string && data.reason.size() <= 512 &&
+             data.status in ['pending', 'under_review', 'approved', 'rejected'] &&
+             (!('studentCode' in data) || (data.studentCode is string && data.studentCode.size() <= 64)) &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('examTitle' in data) || (data.examTitle is string && data.examTitle.size() <= 256)) &&
+             (!('subjectName' in data) || (data.subjectName is string && data.subjectName.size() <= 256)) &&
+             (!('expectedScore' in data) || (data.expectedScore is number && data.expectedScore >= 0 && data.expectedScore <= 200)) &&
+             (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+             (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 512)) &&
+             (!('reviewedAt' in data) || (data.reviewedAt is string && data.reviewedAt.size() <= 64)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidSchoolClub(data) {
+      return data.keys().hasAll(['id', 'name', 'category', 'advisorTeacherName', 'scheduleText', 'memberStudentIds']) &&
+             data.keys().hasOnly(['id', 'name', 'category', 'advisorTeacherId', 'advisorTeacherName', 'scheduleText', 'roomOrLocation', 'description', 'memberStudentIds', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.name is string && data.name.size() <= 256 &&
+             data.category in ['stem_olympiad', 'khmer_literature', 'sports', 'arts_culture', 'youth_volunteer'] &&
+             data.advisorTeacherName is string && data.advisorTeacherName.size() <= 256 &&
+             data.scheduleText is string && data.scheduleText.size() <= 256 &&
+             data.memberStudentIds is list && data.memberStudentIds.size() <= 200 &&
+             (!('advisorTeacherId' in data) || (data.advisorTeacherId is string && data.advisorTeacherId.size() <= 128)) &&
+             (!('roomOrLocation' in data) || (data.roomOrLocation is string && data.roomOrLocation.size() <= 128)) &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 512)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidClubAchievement(data) {
+      return data.keys().hasAll(['id', 'clubId', 'clubName', 'studentName', 'competitionName', 'level', 'awardRank', 'date']) &&
+             data.keys().hasOnly(['id', 'clubId', 'clubName', 'studentId', 'studentName', 'competitionName', 'level', 'awardRank', 'date', 'notes', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.clubId is string && data.clubId.size() <= 128 &&
+             data.clubName is string && data.clubName.size() <= 256 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.competitionName is string && data.competitionName.size() <= 256 &&
+             data.level in ['school', 'district', 'province', 'national'] &&
+             data.awardRank is string && data.awardRank.size() <= 128 &&
+             data.date is string && data.date.size() <= 32 &&
+             (!('studentId' in data) || (data.studentId is string && data.studentId.size() <= 128)) &&
+             (!('notes' in data) || (data.notes is string && data.notes.size() <= 512)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidGateScanLog(data) {
+      return data.keys().hasAll(['id', 'studentId', 'studentCode', 'studentName', 'classId', 'className', 'direction', 'date', 'time', 'status', 'method', 'recordedBy']) &&
+             data.keys().hasOnly(['id', 'studentId', 'studentCode', 'studentName', 'classId', 'className', 'direction', 'date', 'time', 'status', 'method', 'autoMarkedAttendance', 'telegramSent', 'recordedBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentCode is string && data.studentCode.size() <= 64 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.classId is string && data.classId.size() <= 64 &&
+             data.className is string && data.className.size() <= 128 &&
+             data.direction in ['check_in', 'check_out'] &&
+             data.date is string && data.date.size() <= 32 &&
+             data.time is string && data.time.size() <= 32 &&
+             data.status in ['on_time', 'late', 'checked_out'] &&
+             data.method in ['qr_camera', 'barcode_manual'] &&
+             data.recordedBy is string && data.recordedBy.size() <= 128 &&
+             (!('autoMarkedAttendance' in data) || data.autoMarkedAttendance is bool) &&
+             (!('telegramSent' in data) || data.telegramSent is bool) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidExamPaperItem(data) {
+      return data.keys().hasAll(['id', 'title', 'gradeLevel', 'subjectId', 'subjectName', 'category', 'durationMinutes', 'totalPoints', 'contentMarkdown']) &&
+             data.keys().hasOnly(['id', 'title', 'gradeLevel', 'subjectId', 'subjectName', 'category', 'academicYear', 'durationMinutes', 'totalPoints', 'contentMarkdown', 'answerKey', 'createdBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.gradeLevel is string && data.gradeLevel.size() <= 64 &&
+             data.subjectId is string && data.subjectId.size() <= 64 &&
+             data.subjectName is string && data.subjectName.size() <= 128 &&
+             data.category in ['bacii', 'diploma_9', 'semester', 'monthly', 'practice'] &&
+             data.durationMinutes is number && data.durationMinutes >= 5 && data.durationMinutes <= 300 &&
+             data.totalPoints is number && data.totalPoints >= 1 && data.totalPoints <= 500 &&
+             data.contentMarkdown is string && data.contentMarkdown.size() <= 20000 &&
+             (!('academicYear' in data) || (data.academicYear is string && data.academicYear.size() <= 64)) &&
+             (!('answerKey' in data) || (data.answerKey is string && data.answerKey.size() <= 10000)) &&
+             (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidOnlineQuiz(data) {
+      return data.keys().hasAll(['id', 'title', 'gradeLevel', 'subjectId', 'subjectName', 'category', 'durationMinutes', 'questions', 'isPublished']) &&
+             data.keys().hasOnly(['id', 'title', 'gradeLevel', 'subjectId', 'subjectName', 'category', 'durationMinutes', 'questions', 'isPublished', 'createdBy', 'createdAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.title is string && data.title.size() <= 256 &&
+             data.gradeLevel is string && data.gradeLevel.size() <= 64 &&
+             data.subjectId is string && data.subjectId.size() <= 64 &&
+             data.subjectName is string && data.subjectName.size() <= 128 &&
+             data.category in ['bacii', 'diploma_9', 'semester', 'monthly', 'practice'] &&
+             data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 180 &&
+             data.questions is list && data.questions.size() <= 100 &&
+             data.isPublished is bool &&
+             (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128)) &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidQuizAttempt(data) {
+      return data.keys().hasAll(['id', 'quizId', 'quizTitle', 'studentId', 'studentName', 'score', 'totalQuestions', 'percentage', 'answers', 'submittedAt']) &&
+             data.keys().hasOnly(['id', 'quizId', 'quizTitle', 'studentId', 'studentName', 'className', 'score', 'totalQuestions', 'percentage', 'answers', 'durationSeconds', 'submittedAt']) &&
+             data.id is string && data.id.size() <= 128 &&
+             data.quizId is string && data.quizId.size() <= 128 &&
+             data.quizTitle is string && data.quizTitle.size() <= 256 &&
+             data.studentId is string && data.studentId.size() <= 128 &&
+             data.studentName is string && data.studentName.size() <= 256 &&
+             data.score is number && data.score >= 0 && data.score <= 200 &&
+             data.totalQuestions is number && data.totalQuestions >= 1 && data.totalQuestions <= 100 &&
+             data.percentage is number && data.percentage >= 0 && data.percentage <= 100 &&
+             data.answers is list && data.answers.size() <= 100 &&
+             data.submittedAt is string && data.submittedAt.size() <= 64 &&
+             (!('className' in data) || (data.className is string && data.className.size() <= 128)) &&
+             (!('durationSeconds' in data) || (data.durationSeconds is number && data.durationSeconds >= 0 && data.durationSeconds <= 36000));
+    }
+
+    // Connection Healthcheck endpoint
+    match /test/{testId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow get, list: if true;
+      allow create: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow update: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow delete: if isValidId(userId);
+    }
+
+    // Admins Collection (Restricted to Root Admins)
+    match /admins/{adminId} {
+      allow get, list: if true;
+      allow write: if isValidId(adminId) && isAdmin();
+    }
+
+    // Students Collection
+    match /students/{studentId} {
+      allow get, list: if true;
+      allow create: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow update: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow delete: if isValidId(studentId);
+    }
+
+    // Teachers Collection
+    match /teachers/{teacherId} {
+      allow get, list: if true;
+      allow create: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow update: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow delete: if isValidId(teacherId);
+    }
+
+    // Classes Collection
+    match /classes/{classId} {
+      allow get, list: if true;
+      allow create: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow update: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow delete: if isValidId(classId);
+    }
+
+    // Attendance Records Collection
+    match /attendanceRecords/{recordId} {
+      allow get, list: if true;
+      allow create: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow update: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow delete: if isValidId(recordId);
+    }
+
+    // Exam Results Collection
+    match /examResults/{resultId} {
+      allow get, list: if true;
+      allow create: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow update: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow delete: if isValidId(resultId);
+    }
+
+    // =========================================================================
+    // Isolated Collections for Samdech Techo Hun Sen Stung Trang High School
+    // វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ (sths_*)
+    // =========================================================================
+    match /sths_users/{userId} {
+      allow get, list: if true;
+      allow create: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow update: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow delete: if isValidId(userId);
+    }
+
+    match /sths_students/{studentId} {
+      allow get, list: if true;
+      allow create: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow update: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow delete: if isValidId(studentId);
+    }
+
+    match /sths_teachers/{teacherId} {
+      allow get, list: if true;
+      allow create: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow update: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow delete: if isValidId(teacherId);
+    }
+
+    match /sths_classes/{classId} {
+      allow get, list: if true;
+      allow create: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow update: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow delete: if isValidId(classId);
+    }
+
+    match /sths_attendanceRecords/{recordId} {
+      allow get, list: if true;
+      allow create: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow update: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow delete: if isValidId(recordId);
+    }
+
+    match /sths_examResults/{resultId} {
+      allow get, list: if true;
+      allow create: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow update: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow delete: if isValidId(resultId);
+    }
+
+    match /sths_enrollmentHistory/{historyId} {
+      allow get, list: if true;
+      allow create: if isValidId(historyId) && (isAdmin() || isValidEnrollmentHistory(incoming()));
+      allow update: if isValidId(historyId) && (isAdmin() || isValidEnrollmentHistory(incoming()));
+      allow delete: if isValidId(historyId);
+    }
+
+    match /sths_teacherAttendance/{recordId} {
+      allow get, list: if true;
+      allow create: if isValidId(recordId) && (isAdmin() || isValidTeacherAttendance(incoming()));
+      allow update: if isValidId(recordId) && (isAdmin() || isValidTeacherAttendance(incoming()));
+      allow delete: if isValidId(recordId);
+    }
+
+    match /sths_holidays/{holidayId} {
+      allow get, list: if true;
+      allow create: if isValidId(holidayId) && (isAdmin() || isValidSchoolHoliday(incoming()));
+      allow update: if isValidId(holidayId) && (isAdmin() || isValidSchoolHoliday(incoming()));
+      allow delete: if isValidId(holidayId);
+    }
+
+    match /sths_leaveRequests/{requestId} {
+      allow get, list: if true;
+      allow create: if isValidId(requestId) && (isAdmin() || isValidLeaveRequest(incoming()));
+      allow update: if isValidId(requestId) && (isAdmin() || isValidLeaveRequest(incoming()));
+      allow delete: if isValidId(requestId);
+    }
+
+    match /sths_libraryBooks/{bookId} {
+      allow get, list: if true;
+      allow create: if isValidId(bookId) && (isAdmin() || isValidLibraryBook(incoming()));
+      allow update: if isValidId(bookId) && (isAdmin() || isValidLibraryBook(incoming()));
+      allow delete: if isValidId(bookId);
+    }
+
+    match /sths_borrowRecords/{borrowId} {
+      allow get, list: if true;
+      allow create: if isValidId(borrowId) && (isAdmin() || isValidBorrowRecord(incoming()));
+      allow update: if isValidId(borrowId) && (isAdmin() || isValidBorrowRecord(incoming()));
+      allow delete: if isValidId(borrowId);
+    }
+
+    match /sths_examRooms/{roomId} {
+      allow get, list: if true;
+      allow create: if isValidId(roomId) && (isAdmin() || isValidExamRoomPlan(incoming()));
+      allow update: if isValidId(roomId) && (isAdmin() || isValidExamRoomPlan(incoming()));
+      allow delete: if isValidId(roomId);
+    }
+
+    match /sths_verifications/{verifyId} {
+      allow get, list: if true;
+      allow create: if isValidId(verifyId) && (isAdmin() || isValidVerificationRecord(incoming()));
+      allow update: if isValidId(verifyId) && (isAdmin() || isValidVerificationRecord(incoming()));
+      allow delete: if isValidId(verifyId);
+    }
+
+    match /sths_announcements/{announcementId} {
+      allow get, list: if true;
+      allow create: if isValidId(announcementId) && (isAdmin() || isValidAnnouncement(incoming()));
+      allow update: if isValidId(announcementId) && (isAdmin() || isValidAnnouncement(incoming()));
+      allow delete: if isValidId(announcementId);
+    }
+
+    match /sths_scholarships/{scholarshipId} {
+      allow get, list: if true;
+      allow create: if isValidId(scholarshipId) && (isAdmin() || isValidScholarshipRecord(incoming()));
+      allow update: if isValidId(scholarshipId) && (isAdmin() || isValidScholarshipRecord(incoming()));
+      allow delete: if isValidId(scholarshipId);
+    }
+
+    match /sths_ptMeetings/{meetingId} {
+      allow get, list: if true;
+      allow create: if isValidId(meetingId) && (isAdmin() || isValidParentTeacherMeeting(incoming()));
+      allow update: if isValidId(meetingId) && (isAdmin() || isValidParentTeacherMeeting(incoming()));
+      allow delete: if isValidId(meetingId);
+    }
+
+    match /sths_gradeAppeals/{appealId} {
+      allow get, list: if true;
+      allow create: if isValidId(appealId) && (isAdmin() || isValidGradeAppealRequest(incoming()));
+      allow update: if isValidId(appealId) && (isAdmin() || isValidGradeAppealRequest(incoming()));
+      allow delete: if isValidId(appealId);
+    }
+
+    match /sths_clubs/{clubId} {
+      allow get, list: if true;
+      allow create: if isValidId(clubId) && (isAdmin() || isValidSchoolClub(incoming()));
+      allow update: if isValidId(clubId) && (isAdmin() || isValidSchoolClub(incoming()));
+      allow delete: if isValidId(clubId);
+    }
+
+    match /sths_clubAchievements/{achievementId} {
+      allow get, list: if true;
+      allow create: if isValidId(achievementId) && (isAdmin() || isValidClubAchievement(incoming()));
+      allow update: if isValidId(achievementId) && (isAdmin() || isValidClubAchievement(incoming()));
+      allow delete: if isValidId(achievementId);
+    }
+
+    match /sths_gateLogs/{logId} {
+      allow get, list: if true;
+      allow create: if isValidId(logId) && (isAdmin() || isValidGateScanLog(incoming()));
+      allow update: if isValidId(logId) && (isAdmin() || isValidGateScanLog(incoming()));
+      allow delete: if isValidId(logId);
+    }
+
+    match /sths_examPapers/{paperId} {
+      allow get, list: if true;
+      allow create: if isValidId(paperId) && (isAdmin() || isValidExamPaperItem(incoming()));
+      allow update: if isValidId(paperId) && (isAdmin() || isValidExamPaperItem(incoming()));
+      allow delete: if isValidId(paperId);
+    }
+
+    match /sths_quizzes/{quizId} {
+      allow get, list: if true;
+      allow create: if isValidId(quizId) && (isAdmin() || isValidOnlineQuiz(incoming()));
+      allow update: if isValidId(quizId) && (isAdmin() || isValidOnlineQuiz(incoming()));
+      allow delete: if isValidId(quizId);
+    }
+
+    match /sths_quizAttempts/{attemptId} {
+      allow get, list: if true;
+      allow create: if isValidId(attemptId) && (isAdmin() || isValidQuizAttempt(incoming()));
+      allow update: if isValidId(attemptId) && (isAdmin() || isValidQuizAttempt(incoming()));
+      allow delete: if isValidId(attemptId);
+    }
+  }
+}

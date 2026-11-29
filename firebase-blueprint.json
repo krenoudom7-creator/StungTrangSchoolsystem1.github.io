@@ -1,0 +1,596 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "School system user profile and authentication information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 256 },
+        "name": { "type": "string", "maxLength": 256 },
+        "username": { "type": "string", "maxLength": 64 },
+        "password": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["admin", "director", "teacher", "student", "parent"] },
+        "phone": { "type": "string", "maxLength": 64 },
+        "avatar": { "type": "string", "maxLength": 1048576 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "associatedId": { "type": "string", "maxLength": 128 },
+        "assignedClassIds": { "type": "array" },
+        "assignedSubjectIds": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "email", "name", "role"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student profile at Samdech Techo Hun Sen Stung Trang High School",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 64 },
+        "khmerName": { "type": "string", "maxLength": 256 },
+        "latinName": { "type": "string", "maxLength": 256 },
+        "gender": { "type": "string", "enum": ["ប្រុស", "ស្រី"] },
+        "dob": { "type": "string", "maxLength": 64 },
+        "pob": { "type": "string", "maxLength": 1024 },
+        "address": { "type": "string", "maxLength": 1024 },
+        "phone": { "type": "string", "maxLength": 64 },
+        "parentName": { "type": "string", "maxLength": 256 },
+        "parentPhone": { "type": "string", "maxLength": 64 },
+        "parentRelationship": { "type": "string", "maxLength": 128 },
+        "photo": { "type": "string", "maxLength": 1048576 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["កំពុងសិក្សា", "ផ្អាកការសិក្សា", "បោះបង់", "បញ្ចប់ការសិក្សា"] },
+        "enrollmentYear": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "khmerName", "gender", "classId", "status"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher profile and assignment details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 256 },
+        "gender": { "type": "string", "enum": ["ប្រុស", "ស្រី"] },
+        "dob": { "type": "string", "maxLength": 64 },
+        "phone": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 256 },
+        "address": { "type": "string", "maxLength": 1024 },
+        "degree": { "type": "string", "maxLength": 256 },
+        "photo": { "type": "string", "maxLength": 1048576 },
+        "status": { "type": "string", "enum": ["កំពុងបង្រៀន", "សម្រាកព្យាបាល", "ផ្ទេរចេញ", "ចូលនិវត្តន៍"] },
+        "joinDate": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "teacherId", "name", "gender", "phone", "status"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Classroom definition and grade level",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 128 },
+        "gradeLevel": { "type": "string", "maxLength": 64 },
+        "educationLevel": { "type": "string", "enum": ["kindergarten", "primary", "secondary", "high_school", "university"] },
+        "academicYearId": { "type": "string", "maxLength": 64 },
+        "roomNumber": { "type": "string", "maxLength": 32 },
+        "maxCapacity": { "type": "number" }
+      },
+      "required": ["id", "name", "gradeLevel", "educationLevel", "academicYearId"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["present", "absent_permission", "absent_no_permission", "late", "early_leave"] },
+        "reason": { "type": "string", "maxLength": 256 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "sessionId", "studentId", "classId", "date", "status", "recordedBy"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student exam score record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "totalScore": { "type": "number" },
+        "average": { "type": "number" },
+        "rank": { "type": "number" },
+        "gradeLetter": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "examId", "studentId", "classId", "totalScore", "average"]
+    },
+    "EnrollmentHistory": {
+      "title": "EnrollmentHistory",
+      "description": "Annual student promotion, retention, graduation, and transfer history",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentCode": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "academicYearId": { "type": "string", "maxLength": 64 },
+        "academicYearName": { "type": "string", "maxLength": 64 },
+        "fromClassId": { "type": "string", "maxLength": 64 },
+        "fromClassName": { "type": "string", "maxLength": 128 },
+        "toClassId": { "type": "string", "maxLength": 64 },
+        "toClassName": { "type": "string", "maxLength": 256 },
+        "action": { "type": "string", "enum": ["promoted", "retained", "graduated", "transferred_out", "transferred_in"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "averageScore": { "type": "number" },
+        "destinationSchool": { "type": "string", "maxLength": 256 },
+        "remarks": { "type": "string", "maxLength": 512 },
+        "recordedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "studentId", "studentName", "fromClassId", "toClassId", "action", "date", "recordedBy"]
+    },
+    "TeacherAttendanceRecord": {
+      "title": "TeacherAttendanceRecord",
+      "description": "Daily teacher attendance, hours taught, and substitution log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 256 },
+        "date": { "type": "string", "maxLength": 32 },
+        "session": { "type": "string", "enum": ["ព្រឹក", "រសៀល", "ពេញមួយថ្ងៃ"] },
+        "status": { "type": "string", "enum": ["present", "late", "absent_permission", "absent_no_permission", "mission"] },
+        "hoursTaught": { "type": "number" },
+        "substituteTeacherId": { "type": "string", "maxLength": 128 },
+        "substituteTeacherName": { "type": "string", "maxLength": 256 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "className": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 512 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "teacherId", "teacherName", "date", "session", "status", "hoursTaught", "recordedBy"]
+    },
+    "SchoolHoliday": {
+      "title": "SchoolHoliday",
+      "description": "National and school holiday calendar entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "type": { "type": "string", "enum": ["national", "school", "exam_break"] },
+        "description": { "type": "string", "maxLength": 512 }
+      },
+      "required": ["id", "title", "startDate", "endDate", "type"]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Online leave request from student or teacher",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "requesterType": { "type": "string", "enum": ["student", "teacher"] },
+        "requesterId": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 256 },
+        "classOrDept": { "type": "string", "maxLength": 128 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "totalDays": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 512 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "reviewNote": { "type": "string", "maxLength": 256 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "requesterType", "requesterId", "requesterName", "startDate", "endDate", "totalDays", "reason", "status"]
+    },
+    "LibraryBook": {
+      "title": "LibraryBook",
+      "description": "Library book or school equipment catalog item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 256 },
+        "author": { "type": "string", "maxLength": 256 },
+        "category": { "type": "string", "enum": ["textbook", "reference", "literature", "science", "equipment"] },
+        "gradeLevel": { "type": "string", "maxLength": 64 },
+        "totalCopies": { "type": "number" },
+        "availableCopies": { "type": "number" },
+        "shelfLocation": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "code", "title", "category", "totalCopies", "availableCopies"]
+    },
+    "BorrowRecord": {
+      "title": "BorrowRecord",
+      "description": "Library borrowing and return transaction",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "bookId": { "type": "string", "maxLength": 128 },
+        "bookTitle": { "type": "string", "maxLength": 256 },
+        "borrowerType": { "type": "string", "enum": ["student", "teacher"] },
+        "borrowerId": { "type": "string", "maxLength": 128 },
+        "borrowerName": { "type": "string", "maxLength": 256 },
+        "className": { "type": "string", "maxLength": 128 },
+        "borrowDate": { "type": "string", "maxLength": 32 },
+        "dueDate": { "type": "string", "maxLength": 32 },
+        "returnDate": { "type": "string", "maxLength": 32 },
+        "quantity": { "type": "number" },
+        "status": { "type": "string", "enum": ["borrowed", "returned", "overdue", "lost"] },
+        "notes": { "type": "string", "maxLength": 256 }
+      },
+      "required": ["id", "bookId", "bookTitle", "borrowerType", "borrowerId", "borrowerName", "borrowDate", "dueDate", "quantity", "status"]
+    },
+    "ExamRoomPlan": {
+      "title": "ExamRoomPlan",
+      "description": "Exam room assignment, proctors, and candidate seating plan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTitle": { "type": "string", "maxLength": 256 },
+        "roomName": { "type": "string", "maxLength": 128 },
+        "gradeLevel": { "type": "string", "maxLength": 64 },
+        "seatsPerRoom": { "type": "number" },
+        "proctorNames": { "type": "array" },
+        "examDate": { "type": "string", "maxLength": 32 },
+        "seats": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "examId", "examTitle", "roomName", "gradeLevel", "seatsPerRoom", "examDate", "seats"]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Public QR verification registry record for official school ID cards and certificates (no PII)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "verifyCode": { "type": "string", "maxLength": 96 },
+        "docType": { "type": "string", "enum": ["student_id", "teacher_id", "study_certificate", "transfer_certificate", "honor_certificate"] },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectCode": { "type": "string", "maxLength": 64 },
+        "subjectName": { "type": "string", "maxLength": 256 },
+        "latinName": { "type": "string", "maxLength": 256 },
+        "gender": { "type": "string", "maxLength": 32 },
+        "classOrRole": { "type": "string", "maxLength": 256 },
+        "academicYear": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 256 },
+        "refNumber": { "type": "string", "maxLength": 64 },
+        "extraInfo": { "type": "string", "maxLength": 512 },
+        "issuedDate": { "type": "string", "maxLength": 32 },
+        "issuedBy": { "type": "string", "maxLength": 128 },
+        "signature": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["valid", "revoked"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "revokedAt": { "type": "string", "maxLength": 64 },
+        "revokedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "verifyCode", "docType", "subjectId", "subjectCode", "subjectName", "title", "issuedDate", "status"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official school noticeboard and announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "content": { "type": "string", "maxLength": 2048 },
+        "category": { "type": "string", "enum": ["general", "exam", "meeting", "event", "urgent"] },
+        "audience": { "type": "string", "enum": ["all", "teachers", "students_parents"] },
+        "isPinned": { "type": "boolean" },
+        "publishDate": { "type": "string", "maxLength": 32 },
+        "expiryDate": { "type": "string", "maxLength": 32 },
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 256 },
+        "sentToTelegram": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "content", "category", "audience", "publishDate", "authorName"]
+    },
+    "ScholarshipRecord": {
+      "title": "ScholarshipRecord",
+      "description": "Student scholarship and financial/material support tracking",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentCode": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "className": { "type": "string", "maxLength": 128 },
+        "academicYear": { "type": "string", "maxLength": 64 },
+        "scholarshipType": { "type": "string", "enum": ["moeys_poor", "donor_cash", "bicycle_kit", "uniform_books", "excellence_grant"] },
+        "donorName": { "type": "string", "maxLength": 256 },
+        "aidDetails": { "type": "string", "maxLength": 512 },
+        "amountRiel": { "type": "number" },
+        "disbursedDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["active", "disbursed", "completed", "suspended"] },
+        "notes": { "type": "string", "maxLength": 512 },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "scholarshipType", "donorName", "aidDetails", "disbursedDate", "status"]
+    },
+    "ParentTeacherMeeting": {
+      "title": "ParentTeacherMeeting",
+      "description": "Scheduled parent-teacher conference appointment and meeting minutes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "className": { "type": "string", "maxLength": 128 },
+        "parentName": { "type": "string", "maxLength": 256 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 256 },
+        "meetingDate": { "type": "string", "maxLength": 32 },
+        "meetingTime": { "type": "string", "maxLength": 32 },
+        "topic": { "type": "string", "maxLength": 256 },
+        "summaryNotes": { "type": "string", "maxLength": 1024 },
+        "actionItems": { "type": "string", "maxLength": 512 },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "parentName", "teacherName", "meetingDate", "topic", "status"]
+    },
+    "GradeAppealRequest": {
+      "title": "GradeAppealRequest",
+      "description": "Student or parent grade review/appeal request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentCode": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "className": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "examTitle": { "type": "string", "maxLength": 256 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 256 },
+        "currentScore": { "type": "number" },
+        "expectedScore": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 512 },
+        "status": { "type": "string", "enum": ["pending", "under_review", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewNote": { "type": "string", "maxLength": 512 },
+        "reviewedAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentName", "examId", "subjectId", "currentScore", "reason", "status"]
+    },
+    "SchoolClub": {
+      "title": "SchoolClub",
+      "description": "STEM, Olympiad, sports, arts, or youth extracurricular club",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 256 },
+        "category": { "type": "string", "enum": ["stem_olympiad", "khmer_literature", "sports", "arts_culture", "youth_volunteer"] },
+        "advisorTeacherId": { "type": "string", "maxLength": 128 },
+        "advisorTeacherName": { "type": "string", "maxLength": 256 },
+        "scheduleText": { "type": "string", "maxLength": 256 },
+        "roomOrLocation": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 512 },
+        "memberStudentIds": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "name", "category", "advisorTeacherName", "scheduleText", "memberStudentIds"]
+    },
+    "ClubAchievement": {
+      "title": "ClubAchievement",
+      "description": "Competition awards and medals earned by school clubs and olympiad teams",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "clubId": { "type": "string", "maxLength": 128 },
+        "clubName": { "type": "string", "maxLength": 256 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "competitionName": { "type": "string", "maxLength": 256 },
+        "level": { "type": "string", "enum": ["school", "district", "province", "national"] },
+        "awardRank": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "clubId", "clubName", "studentName", "competitionName", "level", "awardRank", "date"]
+    },
+    "GateScanLog": {
+      "title": "GateScanLog",
+      "description": "Smart school gate QR/barcode check-in and check-out log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentCode": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "classId": { "type": "string", "maxLength": 64 },
+        "className": { "type": "string", "maxLength": 128 },
+        "direction": { "type": "string", "enum": ["check_in", "check_out"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "time": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["on_time", "late", "checked_out"] },
+        "method": { "type": "string", "enum": ["qr_camera", "barcode_manual"] },
+        "autoMarkedAttendance": { "type": "boolean" },
+        "telegramSent": { "type": "boolean" },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "studentCode", "studentName", "classId", "className", "direction", "date", "time", "status", "method", "recordedBy"]
+    },
+    "ExamPaperItem": {
+      "title": "ExamPaperItem",
+      "description": "Digital exam paper and answer key repository item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "gradeLevel": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "subjectName": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["bacii", "diploma_9", "semester", "monthly", "practice"] },
+        "academicYear": { "type": "string", "maxLength": 64 },
+        "durationMinutes": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "contentMarkdown": { "type": "string", "maxLength": 20000 },
+        "answerKey": { "type": "string", "maxLength": 10000 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "gradeLevel", "subjectId", "subjectName", "category", "durationMinutes", "totalPoints", "contentMarkdown"]
+    },
+    "OnlineQuiz": {
+      "title": "OnlineQuiz",
+      "description": "Interactive auto-graded multiple choice quiz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 256 },
+        "gradeLevel": { "type": "string", "maxLength": 64 },
+        "subjectId": { "type": "string", "maxLength": 64 },
+        "subjectName": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["bacii", "diploma_9", "semester", "monthly", "practice"] },
+        "durationMinutes": { "type": "number" },
+        "questions": { "type": "array" },
+        "isPublished": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "title", "gradeLevel", "subjectId", "subjectName", "category", "durationMinutes", "questions", "isPublished"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Student quiz submission and auto-graded result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "quizId": { "type": "string", "maxLength": 128 },
+        "quizTitle": { "type": "string", "maxLength": 256 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 256 },
+        "className": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "percentage": { "type": "number" },
+        "answers": { "type": "array" },
+        "durationSeconds": { "type": "number" },
+        "submittedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "quizId", "quizTitle", "studentId", "studentName", "score", "totalQuestions", "percentage", "answers", "submittedAt"]
+    }
+  },
+  "firestore": {
+    "/sths_users/{userId}": {
+      "schema": "User",
+      "description": "System user profiles for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/admins/{adminId}": {
+      "schema": "User",
+      "description": "School administrators"
+    },
+    "/sths_students/{studentId}": {
+      "schema": "Student",
+      "description": "Enrolled students for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Teachers for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_classes/{classId}": {
+      "schema": "SchoolClass",
+      "description": "Classes for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_attendanceRecords/{recordId}": {
+      "schema": "AttendanceRecord",
+      "description": "Daily attendance logs for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_examResults/{resultId}": {
+      "schema": "ExamResult",
+      "description": "Exam performance records for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_enrollmentHistory/{historyId}": {
+      "schema": "EnrollmentHistory",
+      "description": "Promotion and transfer records for Samdech Techo Hun Sen Stung Trang High School"
+    },
+    "/sths_teacherAttendance/{recordId}": {
+      "schema": "TeacherAttendanceRecord",
+      "description": "Teacher attendance and substitution records"
+    },
+    "/sths_holidays/{holidayId}": {
+      "schema": "SchoolHoliday",
+      "description": "School and national holidays calendar"
+    },
+    "/sths_leaveRequests/{requestId}": {
+      "schema": "LeaveRequest",
+      "description": "Student and teacher online leave requests"
+    },
+    "/sths_libraryBooks/{bookId}": {
+      "schema": "LibraryBook",
+      "description": "Library book and equipment catalog"
+    },
+    "/sths_borrowRecords/{borrowId}": {
+      "schema": "BorrowRecord",
+      "description": "Library book borrowing and return logs"
+    },
+    "/sths_examRooms/{roomId}": {
+      "schema": "ExamRoomPlan",
+      "description": "Exam room seating assignments and proctors"
+    },
+    "/sths_verifications/{verifyId}": {
+      "schema": "VerificationRecord",
+      "description": "Issued QR verification records for school ID cards and official certificates"
+    },
+    "/sths_announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "School noticeboard announcements and bulletins"
+    },
+    "/sths_scholarships/{scholarshipId}": {
+      "schema": "ScholarshipRecord",
+      "description": "Student scholarship and financial aid tracking"
+    },
+    "/sths_ptMeetings/{meetingId}": {
+      "schema": "ParentTeacherMeeting",
+      "description": "Parent-teacher conference appointments and summaries"
+    },
+    "/sths_gradeAppeals/{appealId}": {
+      "schema": "GradeAppealRequest",
+      "description": "Student grade review and appeal requests"
+    },
+    "/sths_clubs/{clubId}": {
+      "schema": "SchoolClub",
+      "description": "STEM, Olympiad, and extracurricular school clubs"
+    },
+    "/sths_clubAchievements/{achievementId}": {
+      "schema": "ClubAchievement",
+      "description": "Competition achievements and medals earned by clubs and olympiad students"
+    },
+    "/sths_gateLogs/{logId}": {
+      "schema": "GateScanLog",
+      "description": "Smart school gate QR/barcode check-in and check-out logs"
+    },
+    "/sths_examPapers/{paperId}": {
+      "schema": "ExamPaperItem",
+      "description": "Digital exam bank papers and answer keys"
+    },
+    "/sths_quizzes/{quizId}": {
+      "schema": "OnlineQuiz",
+      "description": "Online auto-graded MCQ quizzes"
+    },
+    "/sths_quizAttempts/{attemptId}": {
+      "schema": "QuizAttempt",
+      "description": "Student quiz attempt history and scores"
+    }
+  }
+}
