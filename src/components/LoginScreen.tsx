@@ -159,19 +159,19 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             <div className="w-24 h-24 aspect-square shrink-0 mx-auto mb-3 rounded-full bg-white shadow-xl ring-4 ring-amber-200/80 flex items-center justify-center overflow-hidden">
               <img
                 src={SCHOOL_LOGO_URL}
-                alt="Logo វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
+                alt="Logo បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
                 className="w-full h-full object-contain rounded-full"
               />
             </div>
             <div className="inline-block px-2.5 py-0.5 text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-200 rounded-full mb-1">
               ❖ ឆ្នាំសិក្សា ២០២៥ - ២០២៦ ❖
             </div>
-            <h1 className="font-moul text-base sm:text-lg text-blue-950 font-bold leading-[2] py-0.5">
-              វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+            <h1 className="font-moul text-sm sm:text-base text-blue-950 font-bold leading-[2] py-0.5">
+              បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
             </h1>
             <KhmerDivider className="my-1.5" variant="gold" width="w-48" />
             <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Samdech Techo Hun Sen Stung Trang High School Management System
+              Samdech Techo Hun Sen Stung Trang Primary & High School System
             </p>
           </div>
 
@@ -465,7 +465,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
           </div>
           <div>
             <p className="font-medium text-slate-300">
-              វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម
+              បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម
             </p>
             <p className="text-[11px] text-slate-400 mt-0.5">
               ប្រព័ន្ធគ្រប់គ្រងទិន្នន័យអប់រំ និងវត្តមានសិស្ស (ដំណើរការលើកុំព្យូទ័រ និងទូរស័ព្ទ)

@@ -109,13 +109,13 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="w-9 h-9 sm:w-10 sm:h-10 aspect-square shrink-0 rounded-full bg-white ring-1 ring-amber-300 flex items-center justify-center overflow-hidden">
               <img
                 src={SCHOOL_LOGO_URL}
-                alt="Logo វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
+                alt="Logo បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
                 className="w-full h-full object-contain rounded-full"
               />
             </div>
             <div className="min-w-0 flex-1">
               <h1 className="font-moul text-[11px] sm:text-sm text-blue-950 font-bold leading-[1.7] truncate">
-                វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
               </h1>
               <p className="hidden sm:flex text-[11px] text-slate-500 font-medium items-center gap-1.5 truncate">
                 <span>ឆ្នាំសិក្សា {storage.getCurrentAcademicYear()?.name || '២០២៥-២០២៦'}</span>

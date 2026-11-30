@@ -258,7 +258,7 @@ export const ThemeSettingsModal: React.FC<ThemeSettingsModalProps> = ({
                     : 'text-sm'
                 }`}
               >
-                វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
               </div>
               <p
                 className={`opacity-85 ${

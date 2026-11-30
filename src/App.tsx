@@ -50,10 +50,16 @@ import {
 } from './utils/themeSettings.ts';
 import { checkAbsenceWarning } from './utils/calculations.ts';
 import {
+  useIsAndroidPhone,
+  ANDROID_ALLOWED_TABS,
+  checkIsAndroidPhone,
+} from './utils/deviceMode.ts';
+import {
   Menu,
   X,
   LayoutDashboard,
   CalendarCheck2,
+  FileSpreadsheet,
   GraduationCap,
   Award,
   MoreHorizontal,
@@ -65,9 +71,11 @@ import {
 } from 'lucide-react';
 
 export default function App() {
+  const isAndroidPhone = useIsAndroidPhone();
   const [dbState, setDbState] = useState(() => storage.getDatabase());
   const [currentUser, setCurrentUser] = useState<User | null>(() => storage.getCurrentSession());
   const [currentTab, setCurrentTab] = useState<NavTab>(() => {
+    if (checkIsAndroidPhone()) return 'attendance';
     const initialUser = storage.getCurrentSession();
     return initialUser && (initialUser.role === 'student' || initialUser.role === 'parent')
       ? 'portal'
@@ -136,9 +144,16 @@ export default function App() {
     setThemeSettings(defaults);
   }, []);
 
+  useEffect(() => {
+    if (isAndroidPhone && !ANDROID_ALLOWED_TABS.includes(currentTab)) {
+      setCurrentTab('attendance');
+    }
+  }, [isAndroidPhone, currentTab]);
+
   // Desktop PC Keyboard Shortcuts (Ctrl+K Quick Search, Alt+B Sidebar, Alt+1..8 & Alt+T Tabs)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isAndroidPhone) return;
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsCommandPaletteOpen((prev) => !prev);
@@ -171,7 +186,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleToggleSidebar]);
+  }, [handleToggleSidebar, isAndroidPhone]);
 
   const handleOpenClassAttendance = useCallback((classId?: string) => {
     if (classId) {
@@ -358,7 +373,9 @@ export default function App() {
         onLoginSuccess={(authedUser) => {
           setCurrentUser(authedUser);
           setCurrentTab(
-            authedUser.role === 'student' || authedUser.role === 'parent'
+            checkIsAndroidPhone()
+              ? 'attendance'
+              : authedUser.role === 'student' || authedUser.role === 'parent'
               ? 'portal'
               : 'dashboard'
           );
@@ -388,7 +405,9 @@ export default function App() {
           onSwitchUser={(user) => {
             storage.setSession(user);
             setCurrentUser(user);
-            if (user.role === 'student' || user.role === 'parent') {
+            if (isAndroidPhone) {
+              setCurrentTab('attendance');
+            } else if (user.role === 'student' || user.role === 'parent') {
               setCurrentTab('portal');
             } else if (currentTab === 'portal') {
               setCurrentTab('dashboard');
@@ -396,17 +415,21 @@ export default function App() {
           }}
           allUsers={dbState.users}
           notifications={dbState.notifications}
-          onOpenNotifications={() => setCurrentTab('telegram')}
-          onOpenTelegramModal={() => setCurrentTab('telegram')}
+          onOpenNotifications={() => setCurrentTab(isAndroidPhone ? 'attendance' : 'telegram')}
+          onOpenTelegramModal={() => setCurrentTab(isAndroidPhone ? 'attendance' : 'telegram')}
           onOpenLoginModal={() => setIsLoginModalOpen(true)}
           onLogout={handleLogout}
           isSidebarCollapsed={isSidebarCollapsed}
           onToggleSidebar={handleToggleSidebar}
-          onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-          onOpenManual={() => {
-            setCurrentTab('user_manual');
-            window.scrollTo(0, 0);
-          }}
+          onOpenCommandPalette={isAndroidPhone ? undefined : () => setIsCommandPaletteOpen(true)}
+          onOpenManual={
+            isAndroidPhone
+              ? undefined
+              : () => {
+                  setCurrentTab('user_manual');
+                  window.scrollTo(0, 0);
+                }
+          }
           onOpenThemeSettings={() => setIsThemeModalOpen(true)}
         />
 
@@ -441,6 +464,7 @@ export default function App() {
             userRole={currentUser.role}
             unexcusedCount={unexcusedCount}
             collapsed={isSidebarCollapsed}
+            allowedTabsFilter={isAndroidPhone ? ANDROID_ALLOWED_TABS : undefined}
           />
         </div>
 
@@ -481,6 +505,7 @@ export default function App() {
                 }}
                 userRole={currentUser.role}
                 unexcusedCount={unexcusedCount}
+                allowedTabsFilter={isAndroidPhone ? ANDROID_ALLOWED_TABS : undefined}
               />
             </div>
           </div>
@@ -492,7 +517,7 @@ export default function App() {
           <div className="mb-4 sm:mb-5 pb-3 border-b border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-medium flex-wrap">
-                {!isPortalUser && currentTab !== 'dashboard' && (
+                {!isAndroidPhone && !isPortalUser && currentTab !== 'dashboard' && (
                   <>
                     <button
                       type="button"
@@ -513,30 +538,32 @@ export default function App() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsCommandPaletteOpen(true)}
-                className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 cursor-pointer whitespace-nowrap"
-              >
-                <Search className="w-3.5 h-3.5 text-blue-900" />
-                <span>ស្វែងរកមុខងារ</span>
-              </button>
-
-              {!isPortalUser && currentTab !== 'dashboard' && (
+            {!isAndroidPhone && (
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => {
-                    setCurrentTab('dashboard');
-                    window.scrollTo(0, 0);
-                  }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-950 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  onClick={() => setIsCommandPaletteOpen(true)}
+                  className="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-100 cursor-pointer whitespace-nowrap"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>ត្រឡប់ទៅផ្ទាំងដើម</span>
+                  <Search className="w-3.5 h-3.5 text-blue-900" />
+                  <span>ស្វែងរកមុខងារ</span>
                 </button>
-              )}
-            </div>
+
+                {!isPortalUser && currentTab !== 'dashboard' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrentTab('dashboard');
+                      window.scrollTo(0, 0);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-950 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <span>ត្រឡប់ទៅផ្ទាំងដើម</span>
+                  </button>
+                )}
+              </div>
+            )}
           </div>
 
           <div key={currentTab} className="animate-tab-enter">
@@ -861,7 +888,57 @@ export default function App() {
           className="absolute top-0 left-0 right-0 h-[2px] rgb-menu-strip pointer-events-none"
           aria-hidden="true"
         />
-        {isPortalUser ? (
+        {isAndroidPhone ? (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentTab('attendance');
+                window.scrollTo(0, 0);
+              }}
+              className={`flex flex-col items-center justify-center min-h-[44px] px-2.5 rounded-lg text-[10px] font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
+                currentTab === 'attendance'
+                  ? 'rgb-nav-item-glow is-rgb-always text-amber-400 font-bold bg-slate-800/95'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <CalendarCheck2 className={`w-4 h-4 mb-0.5 transition-transform duration-200 ${currentTab === 'attendance' ? 'scale-110' : ''}`} />
+              <span>អវត្តមាន</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentTab('attendance_reports');
+                window.scrollTo(0, 0);
+              }}
+              className={`flex flex-col items-center justify-center min-h-[44px] px-2.5 rounded-lg text-[10px] font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
+                currentTab === 'attendance_reports'
+                  ? 'rgb-nav-item-glow is-rgb-always text-amber-400 font-bold bg-slate-800/95'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <FileSpreadsheet className={`w-4 h-4 mb-0.5 transition-transform duration-200 ${currentTab === 'attendance_reports' ? 'scale-110' : ''}`} />
+              <span>របាយការណ៍</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentTab('students');
+                window.scrollTo(0, 0);
+              }}
+              className={`flex flex-col items-center justify-center min-h-[44px] px-2.5 rounded-lg text-[10px] font-medium transition-all duration-200 active:scale-95 cursor-pointer ${
+                currentTab === 'students'
+                  ? 'rgb-nav-item-glow is-rgb-always text-amber-400 font-bold bg-slate-800/95'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <GraduationCap className={`w-4 h-4 mb-0.5 transition-transform duration-200 ${currentTab === 'students' ? 'scale-110' : ''}`} />
+              <span>បញ្ចូលសិស្ស</span>
+            </button>
+          </>
+        ) : isPortalUser ? (
           <>
             <button
               type="button"
@@ -1014,7 +1091,14 @@ export default function App() {
       <BellNotificationToast
         toast={activeToast}
         onClose={handleCloseToast}
-        onNavigate={(tab) => setCurrentTab(tab as NavTab)}
+        onNavigate={(tab) => {
+          const nextTab = tab as NavTab;
+          if (isAndroidPhone && !ANDROID_ALLOWED_TABS.includes(nextTab)) {
+            setCurrentTab('attendance');
+          } else {
+            setCurrentTab(nextTab);
+          }
+        }}
       />
 
       {/* Official A4 Print Modal */}
@@ -1027,7 +1111,7 @@ export default function App() {
 
       {/* Desktop Quick Command Palette (Ctrl+K) */}
       <DesktopCommandPalette
-        isOpen={isCommandPaletteOpen}
+        isOpen={!isAndroidPhone && isCommandPaletteOpen}
         onClose={handleCloseCommandPalette}
         onSelectTab={setCurrentTab}
         onToggleSidebar={handleToggleSidebar}
@@ -1040,7 +1124,7 @@ export default function App() {
       {/* Global Floating School AI Assistant Drawer */}
       <FloatingAiAssistant
         currentUser={currentUser}
-        hidden={currentTab === 'ai_advisor' || publicVerifyCode !== null}
+        hidden={isAndroidPhone || currentTab === 'ai_advisor' || publicVerifyCode !== null}
         onRequireServerAuth={() => setIsLoginModalOpen(true)}
         onNavigate={(tab) => setCurrentTab(tab)}
       />
@@ -1052,7 +1136,9 @@ export default function App() {
         onLoginSuccess={(authedUser) => {
           storage.setSession(authedUser);
           setCurrentUser(authedUser);
-          if (authedUser.role === 'student' || authedUser.role === 'parent') {
+          if (isAndroidPhone) {
+            setCurrentTab('attendance');
+          } else if (authedUser.role === 'student' || authedUser.role === 'parent') {
             setCurrentTab('portal');
           } else if (currentTab === 'portal') {
             setCurrentTab('dashboard');

@@ -532,31 +532,31 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
             </span>
           </div>
 
-          <div className="overflow-x-auto p-3">
-            <table className="w-full border-collapse border border-black text-xs text-black bg-white">
+          <div className="overflow-x-auto p-1.5 sm:p-3">
+            <table className="w-full border-collapse border border-black text-[11px] sm:text-xs text-black bg-white">
               <thead>
                 <tr>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-12"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1 sm:py-2 sm:px-2 text-center font-bold w-8 sm:w-12"
                   >
                     ល.រ
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2.5 text-center font-bold min-w-[140px]"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-2.5 text-center font-bold min-w-[96px] sm:min-w-[140px]"
                   >
                     ឈ្មោះសិស្ស
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-11"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1 sm:py-2 sm:px-2 text-center font-bold w-8 sm:w-11"
                   >
                     ភេទ
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold whitespace-nowrap"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-2 text-center font-bold whitespace-nowrap"
                   >
                     ថ្នាក់
                   </th>
@@ -598,16 +598,16 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
                   const totalYearAbsences = stStats.absentPermission + stStats.absentNoPermission;
                   return (
                     <tr key={student.id} className="hover:bg-amber-50/40">
-                      <td className="border border-black py-1.5 px-2 text-center font-english tabular-nums">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center font-english tabular-nums text-[10px] sm:text-xs">
                         {String(idx + 1).padStart(3, '0')}
                       </td>
-                      <td className="border border-black py-1.5 px-2.5 text-center font-medium whitespace-nowrap">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-2.5 text-left sm:text-center font-medium sm:whitespace-nowrap">
                         {student.khmerName}
                       </td>
-                      <td className="border border-black py-1.5 px-2 text-center">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center">
                         {getShortKhmerGender(student.gender)}
                       </td>
-                      <td className="border border-black py-1.5 px-2 text-center whitespace-nowrap">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-2 text-center whitespace-nowrap">
                         {className}
                       </td>
                       {KHMER_MONTHS.map((m) => {
@@ -675,37 +675,37 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
             </span>
           </div>
 
-          <div className="overflow-x-auto p-3">
-            <table className="w-full border-collapse border border-black text-xs text-black bg-white">
+          <div className="overflow-x-auto p-1.5 sm:p-3">
+            <table className="w-full border-collapse border border-black text-[11px] sm:text-xs text-black bg-white">
               <thead>
                 <tr>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-12"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1 sm:py-2 sm:px-2 text-center font-bold w-8 sm:w-12"
                   >
                     ល.រ
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2.5 text-center font-bold w-28"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-2.5 text-center font-bold w-20 sm:w-28"
                   >
                     អត្តលេខ
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-3 text-center font-bold min-w-[140px]"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-3 text-center font-bold min-w-[96px] sm:min-w-[140px]"
                   >
                     ឈ្មោះសិស្ស
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-11"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1 sm:py-2 sm:px-2 text-center font-bold w-8 sm:w-11"
                   >
                     ភេទ
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2.5 text-center font-bold whitespace-nowrap"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-2.5 text-center font-bold whitespace-nowrap"
                   >
                     ថ្នាក់
                   </th>
@@ -717,7 +717,7 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
                   </th>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2.5 text-center font-bold whitespace-nowrap"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1.5 sm:py-2 sm:px-2.5 text-center font-bold whitespace-nowrap"
                   >
                     ស្ថានភាពដាស់តឿន
                   </th>
@@ -751,25 +751,25 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
                       key={student.id}
                       className={`hover:bg-amber-50/40 ${warning.isWarned ? 'bg-rose-50/20' : ''}`}
                     >
-                      <td className="border border-black py-1.5 px-2 text-center font-english tabular-nums">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center font-english tabular-nums text-[10px] sm:text-xs">
                         {String(idx + 1).padStart(3, '0')}
                       </td>
-                      <td className="border border-black py-1.5 px-2.5 text-center font-english font-medium">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-2.5 text-center font-english font-medium">
                         {student.studentId}
                       </td>
-                      <td className="border border-black py-1.5 px-3">
-                        <div className="flex items-center gap-2">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-3">
+                        <div className="flex items-center gap-1.5 sm:gap-2">
                           <img
                             src={safeAvatar(student.photo)}
                             alt={student.khmerName}
-                            className="w-6 h-6 rounded-full object-cover border border-slate-300 shrink-0"
+                            className="hidden sm:block w-6 h-6 rounded-full object-cover border border-slate-300 shrink-0"
                           />
-                          <span className="font-semibold text-black whitespace-nowrap">
+                          <span className="font-semibold text-black sm:whitespace-nowrap">
                             {student.khmerName}
                           </span>
                         </div>
                       </td>
-                      <td className="border border-black py-1.5 px-2 text-center">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center">
                         {getShortKhmerGender(student.gender)}
                       </td>
                       <td className="border border-black py-1.5 px-2.5 text-center font-medium whitespace-nowrap">
@@ -842,13 +842,13 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
             <span className="text-[11px] text-slate-500">{activePeriodTitle}</span>
           </div>
 
-          <div className="overflow-x-auto p-3">
-            <table className="w-full border-collapse border border-black text-xs text-black bg-white">
+          <div className="overflow-x-auto p-1.5 sm:p-3">
+            <table className="w-full border-collapse border border-black text-[11px] sm:text-xs text-black bg-white">
               <thead>
                 <tr>
                   <th
                     rowSpan={2}
-                    className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-12"
+                    className="border border-black bg-[#ffff00] py-1.5 px-1 sm:py-2 sm:px-2 text-center font-bold w-8 sm:w-12"
                   >
                     ល.រ
                   </th>
@@ -866,16 +866,16 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
                   </th>
                 </tr>
                 <tr>
-                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-2 text-center font-bold w-24 whitespace-nowrap">
+                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-1.5 sm:px-2 text-center font-bold w-20 sm:w-24 whitespace-nowrap">
                     អត្តលេខ
                   </th>
-                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-3 text-center font-bold whitespace-nowrap">
+                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-1.5 sm:px-3 text-center font-bold min-w-[96px] sm:min-w-0 whitespace-nowrap">
                     ឈ្មោះសិស្ស
                   </th>
-                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-2 text-center font-bold w-11 whitespace-nowrap">
+                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-1 sm:px-2 text-center font-bold w-8 sm:w-11 whitespace-nowrap">
                     ភេទ
                   </th>
-                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-2 text-center font-bold whitespace-nowrap">
+                  <th className="border border-black bg-[#d9e1f2] py-1.5 px-1.5 sm:px-2 text-center font-bold whitespace-nowrap">
                     ថ្នាក់
                   </th>
                   <th className="border border-black bg-[#d9e1f2] py-1.5 px-2.5 text-center font-bold whitespace-nowrap">
@@ -900,25 +900,25 @@ export const AttendanceReportsView: React.FC<AttendanceReportsViewProps> = ({
 
                   return (
                     <tr key={r.id} className="hover:bg-amber-50/40">
-                      <td className="border border-black py-1.5 px-2 text-center font-english tabular-nums">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center font-english tabular-nums text-[10px] sm:text-xs">
                         {String(idx + 1).padStart(3, '0')}
                       </td>
-                      <td className="border border-black py-1.5 px-2 text-center font-english font-medium">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-2 text-center font-english font-medium">
                         {s?.studentId || '—'}
                       </td>
-                      <td className="border border-black py-1.5 px-3">
-                        <div className="flex items-center gap-2">
+                      <td className="border border-black py-1.5 px-1.5 sm:px-3">
+                        <div className="flex items-center gap-1.5 sm:gap-2">
                           <img
                             src={safeAvatar(s?.photo)}
                             alt={s?.khmerName || 'សិស្ស'}
-                            className="w-6 h-6 rounded-full object-cover border border-slate-300 shrink-0"
+                            className="hidden sm:block w-6 h-6 rounded-full object-cover border border-slate-300 shrink-0"
                           />
-                          <span className="font-semibold text-black whitespace-nowrap">
+                          <span className="font-semibold text-black sm:whitespace-nowrap">
                             {s?.khmerName || r.studentName}
                           </span>
                         </div>
                       </td>
-                      <td className="border border-black py-1.5 px-2 text-center">
+                      <td className="border border-black py-1.5 px-1 sm:px-2 text-center">
                         {getShortKhmerGender(s?.gender)}
                       </td>
                       <td className="border border-black py-1.5 px-2 text-center font-medium whitespace-nowrap">

@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="w-24 h-24 aspect-square shrink-0 mx-auto mb-4 rounded-full bg-white shadow-lg ring-2 ring-amber-400/80 flex items-center justify-center overflow-hidden">
               <img
                 src={SCHOOL_LOGO_URL}
-                alt="Logo វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
+                alt="Logo បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
                 className="w-full h-full object-contain rounded-full"
               />
             </div>
@@ -58,7 +58,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <h2 className="text-lg font-bold text-slate-100 mb-2">
-              សូមស្វាគមន៍មកកាន់ វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+              សូមស្វាគមន៍មកកាន់ បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
             </h2>
             <p className="text-xs text-slate-400 mb-6 leading-relaxed">
               ប្រព័ន្ធកំពុងដំណើរការឡើងវិញ។ សូមចុចប៊ូតុងខាងក្រោមដើម្បីផ្ទុកទំព័រកម្មវិធីឡើងវិញ។

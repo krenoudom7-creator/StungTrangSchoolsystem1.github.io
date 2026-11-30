@@ -405,6 +405,7 @@ interface SidebarProps {
   userRole: UserRole;
   unexcusedCount: number;
   collapsed?: boolean;
+  allowedTabsFilter?: NavTab[];
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -413,6 +414,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   userRole,
   unexcusedCount,
   collapsed = false,
+  allowedTabsFilter,
 }) => {
   const [filterQuery, setFilterQuery] = useState('');
   const [openGroups, setOpenGroups] = useState<Record<NavGroupId, boolean>>(() => {
@@ -471,22 +473,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
     });
   };
 
-  // Staff roles retain unified access; student/parent roles see portal-scoped modules
+  // Staff roles retain unified access; student/parent roles see portal-scoped modules;
+  // Android phones can additionally scope down to core daily operations via allowedTabsFilter
   const isPortalRestrictedRole = userRole === 'student' || userRole === 'parent';
-  const visibleItems = useMemo(() => {
+  const baseScopedItems = useMemo(() => {
     const roleFiltered = isPortalRestrictedRole
       ? NAV_ITEMS.filter((item) => item.allowedRoles.includes(userRole))
       : NAV_ITEMS;
 
+    if (allowedTabsFilter && allowedTabsFilter.length > 0) {
+      return roleFiltered.filter((item) => allowedTabsFilter.includes(item.id));
+    }
+    return roleFiltered;
+  }, [isPortalRestrictedRole, userRole, allowedTabsFilter]);
+
+  const visibleItems = useMemo(() => {
     const q = filterQuery.trim().toLowerCase();
-    if (!q) return roleFiltered;
-    return roleFiltered.filter(
+    if (!q) return baseScopedItems;
+    return baseScopedItems.filter(
       (item) =>
         item.label.toLowerCase().includes(q) ||
         item.description.toLowerCase().includes(q) ||
         item.keywords.toLowerCase().includes(q)
     );
-  }, [isPortalRestrictedRole, userRole, filterQuery]);
+  }, [baseScopedItems, filterQuery]);
 
   const groupedSections = useMemo(() => {
     return NAV_GROUPS.map((group) => ({
@@ -529,17 +539,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
               >
                 <img
                   src={SCHOOL_LOGO_URL}
-                  alt="Logo វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
+                  alt="Logo បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់"
                   className="w-full h-full object-contain rounded-full"
                 />
               </div>
               {!collapsed && (
                 <div className="min-w-0 flex-1">
                   <div className="font-moul text-[11px] text-amber-400 leading-[1.8] truncate">
-                    វិទ្យាល័យសម្ដេចតេជោ
+                    បឋមសិក្សា និង វិទ្យាល័យ
                   </div>
                   <div className="text-[11px] text-slate-300 font-medium truncate">
-                    ហ៊ុនសែន ស្ទឹងត្រង់ · សិក្សា វិន័យ សីលធម៌
+                    សម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
                   </div>
                 </div>
               )}
@@ -548,7 +558,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Inline Sidebar Search Filter */}
-        {!collapsed && (
+        {!collapsed && baseScopedItems.length > 3 && (
           <div className="relative mb-3">
             <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input

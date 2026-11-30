@@ -51,7 +51,7 @@ export const FloatingAiAssistant: React.FC<FloatingAiAssistantProps> = ({
                     ជំនួយការ AI ប្រចាំសាលារៀន
                   </div>
                   <div className="text-[10px] text-amber-200 truncate">
-                    វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                    បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
                   </div>
                 </div>
               </div>

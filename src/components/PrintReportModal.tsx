@@ -37,6 +37,7 @@ import {
   loadExamPrintHeaderConfig,
   saveExamPrintHeaderConfig,
 } from '../utils/examSheetConfig.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 interface PrintReportModalProps {
   isOpen: boolean;
@@ -285,6 +286,20 @@ export const PrintReportModal: React.FC<PrintReportModalProps> = ({
             </button>
           </div>
         </div>
+
+        {/* School Level Quick Selector for Print Header */}
+        <SchoolPrintLevelSelector
+          currentSchoolTitle={examHeaderConfig.schoolTitle}
+          onSelectPreset={(preset) =>
+            updateExamHeader({
+              schoolTitle: preset.schoolTitle,
+              departmentTitle: preset.departmentTitle,
+              directorTitle: preset.directorTitle,
+              attendanceDirectorTitle: preset.directorTitle,
+            })
+          }
+          className="mb-4"
+        />
 
         {/* Non-printing Editor Panel for Official Report Header & Layout */}
         {showHeaderEditor && (

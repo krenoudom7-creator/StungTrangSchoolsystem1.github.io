@@ -123,7 +123,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
     try {
       const briefData = {
-        schoolName: 'វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+        schoolName: 'បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
         totalStudents: students.length,
         totalTeachers: teachers.length,
         totalClasses: classes.length,
@@ -215,7 +215,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
     setBriefError('');
     setTelegramSentMsg('');
     try {
-      const formattedMessage = `សង្ខេបស្ថានភាពសាលាប្រចាំថ្ងៃ (${formatKhmerDate(todayStr)})\nវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់\n\n${cleanMarkdownSymbols(briefText)}`;
+      const formattedMessage = `សង្ខេបស្ថានភាពសាលាប្រចាំថ្ងៃ (${formatKhmerDate(todayStr)})\nបឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់\n\n${cleanMarkdownSymbols(briefText)}`;
       const res = await sendTelegramAlert(formattedMessage);
       if (!res.ok) {
         setBriefError(res.description || 'មិនអាចផ្ញើទៅ Telegram Bot បានទេ');

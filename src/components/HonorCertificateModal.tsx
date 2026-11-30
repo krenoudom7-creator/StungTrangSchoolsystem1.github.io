@@ -18,6 +18,7 @@ import { Student, SchoolClass, Exam, ExamResult } from '../types/index.ts';
 import { SCHOOL_LOGO_URL } from '../utils/schoolLogo.ts';
 import { CERTIFICATE_FRAME_URL } from '../utils/certificateFrame.ts';
 import { safeAvatar, DEFAULT_STUDENT_AVATAR } from '../utils/avatar.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 const toKhmerNum = (num: number | string): string => {
   const khmerDigits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
@@ -72,8 +73,8 @@ const DEFAULT_STANDARD: SchoolCertificateStandard = {
   frameColorStyle: 'original_red_gold',
   officeOrDepartmentName: 'ការិយាល័យអប់រំ យុវជន និងកីឡា',
   districtOrProvince: 'ស្រុកស្ទឹងត្រង់ ខេត្តកំពង់ចាម',
-  schoolName: 'វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
-  presenterTitle: 'នាយកវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+  schoolName: 'បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+  presenterTitle: 'នាយកបឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
   complimentLine: 'សូមគោរពសរសើរចំពោះ',
   certificateNumber: '.................................',
   academicYear: '២០២៥-២០២៦',
@@ -738,6 +739,16 @@ export const HonorCertificateModal: React.FC<HonorCertificateModalProps> = ({
 
         {/* Filter & Student Selection Bar (Hidden on Print) */}
         <div className="bg-slate-50 border-b border-slate-200 p-2.5 sm:p-4 sm:px-6 space-y-2.5 sm:space-y-3 no-print print:hidden">
+          <SchoolPrintLevelSelector
+            currentSchoolTitle={standard.schoolName}
+            onSelectPreset={(preset) =>
+              updateStandard({
+                schoolName: preset.schoolTitle,
+                presenterTitle: preset.directorTitle,
+                officeOrDepartmentName: preset.officeTitle,
+              })
+            }
+          />
           <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <div className="flex flex-wrap items-center gap-2">
               {/* Class Selector */}

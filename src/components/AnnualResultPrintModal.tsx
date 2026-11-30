@@ -31,6 +31,7 @@ import {
 } from '../utils/annualReport.ts';
 import { exportAnnualResultToExcel } from '../utils/excelExport.ts';
 import { exportAnnualResultToWord } from '../utils/wordExport.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 interface AnnualResultPrintModalProps {
   isOpen: boolean;
@@ -300,6 +301,20 @@ export const AnnualResultPrintModal: React.FC<AnnualResultPrintModalProps> = ({
             </button>
           </div>
         </div>
+
+        {/* School Level Quick Selector */}
+        <SchoolPrintLevelSelector
+          currentSchoolTitle={headerConfig.schoolTitle}
+          onSelectPreset={(preset) =>
+            updateHeader({
+              schoolTitle: preset.schoolTitle,
+              departmentTitle: preset.departmentTitle,
+              officeTitle: preset.officeTitle,
+              directorTitle: preset.directorTitle,
+            })
+          }
+          className="mt-3 mb-2"
+        />
 
         {/* Non-Printing Controls & Editable Top Header Panel */}
         {showHeaderEditor && (

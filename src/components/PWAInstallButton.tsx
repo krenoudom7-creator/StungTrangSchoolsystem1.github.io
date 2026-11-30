@@ -66,7 +66,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ variant = 'h
                     {isIOS ? 'របៀបដំឡើងលើ iPhone / iPad' : 'ដំឡើងជាកម្មវិធីលើកុំព្យូទ័រ (Desktop App)'}
                   </h3>
                   <p className="text-[11px] text-slate-500">
-                    វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · Windows / macOS / Chrome / Edge
+                    បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · Windows / macOS / Chrome / Edge
                   </p>
                 </div>
               </div>

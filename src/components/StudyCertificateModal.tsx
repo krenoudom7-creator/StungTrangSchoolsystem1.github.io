@@ -7,6 +7,11 @@ import {
 } from 'lucide-react';
 import { Student, SchoolClass } from '../types/index.ts';
 import { toKhmerNum } from '../utils/calculations.ts';
+import {
+  SCHOOL_PRINT_LEVEL_PRESETS,
+  SchoolPrintLevelPreset,
+} from '../utils/examSheetConfig.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 interface StudyCertificateModalProps {
   isOpen: boolean;
@@ -35,6 +40,9 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
   );
   const [conductRating, setConductRating] = useState<string>('ល្អប្រសើរ');
   const [academicStanding, setAcademicStanding] = useState<string>('កំពុងសិក្សាកម្រិតមធ្យមសិក្សា');
+  const [schoolLevelPreset, setSchoolLevelPreset] = useState<SchoolPrintLevelPreset>(
+    SCHOOL_PRINT_LEVEL_PRESETS[3]
+  );
   const [refNumber] = useState<string>(() => `${Math.floor(100 + Math.random() * 900)}/២៦`);
 
   useEffect(() => {
@@ -184,6 +192,12 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
           </div>
         </div>
 
+        <SchoolPrintLevelSelector
+          currentSchoolTitle={schoolLevelPreset.schoolTitle}
+          onSelectPreset={setSchoolLevelPreset}
+          className="my-2 flex-shrink-0"
+        />
+
         {/* Printable A4 Certificate Preview */}
         <div
           id="official-print-sheet"
@@ -241,7 +255,7 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
                   <div className="font-semibold text-slate-800">មន្ទីរអប់រំ យុវជន និងកីឡាខេត្តកំពង់ចាម</div>
                   <div className="font-semibold text-slate-800">ការិយាល័យអប់រំ យុវជន និងកីឡាស្រុកស្ទឹងត្រង់</div>
                   <div className="font-moul text-xs text-slate-950 pt-1">
-                    វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                    {schoolLevelPreset.schoolTitle}
                   </div>
                   <div className="text-[11px] text-slate-600 font-mono">
                     លេខ: {refNumber} វ.ស.ត.ស.ត
@@ -272,7 +286,7 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
               {/* Main Official Content Body */}
               <div className="space-y-3.5 text-xs text-slate-800 leading-loose text-justify font-sans">
                 <p className="font-bold indent-8 text-sm text-slate-900">
-                  នាយកវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ សូមបញ្ជាក់ថា ៖
+                  {schoolLevelPreset.directorTitle} សូមបញ្ជាក់ថា ៖
                 </p>
 
                 <div className="pl-6 space-y-2">
@@ -335,7 +349,7 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
 
                 {certType === 'study' ? (
                   <p className="indent-8 leading-relaxed pt-2">
-                    ពិតជាសិស្សកំពុងសិក្សារៀនសូត្រក្នុង <strong>វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់</strong> ក្នុងឆ្នាំសិក្សា <strong>២០២៥ - ២០២៦</strong> ប្រាកដមែន។ លិខិតបញ្ជាក់នេះ ចេញជូនសាមីខ្លួនយកទៅ <strong>{purpose}</strong> ដោយស្មោះត្រង់។
+                    ពិតជាសិស្សកំពុងសិក្សារៀនសូត្រក្នុង <strong>{schoolLevelPreset.schoolTitle}</strong> ក្នុងឆ្នាំសិក្សា <strong>២០២៥ - ២០២៦</strong> ប្រាកដមែន។ លិខិតបញ្ជាក់នេះ ចេញជូនសាមីខ្លួនយកទៅ <strong>{purpose}</strong> ដោយស្មោះត្រង់។
                   </p>
                 ) : (
                   <div className="space-y-2 pt-2">
@@ -370,7 +384,7 @@ export const StudyCertificateModal: React.FC<StudyCertificateModalProps> = ({
                   ស្ទឹងត្រង់, ថ្ងៃទី {dayKh} ខែ {monthKh} ឆ្នាំ {yearKh}
                 </div>
                 <div className="font-moul text-xs text-blue-950 font-bold leading-[1.9]">
-                  នាយកវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                  {schoolLevelPreset.directorTitle}
                 </div>
                 <div className="h-20"></div>
               </div>

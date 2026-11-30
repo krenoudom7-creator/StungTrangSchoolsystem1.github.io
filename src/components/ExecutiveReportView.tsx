@@ -30,6 +30,11 @@ import {
 import { SCHOOL_LOGO_URL } from '../utils/schoolLogo.ts';
 import { exportExecutiveReportToExcel } from '../utils/excelExport.ts';
 import { exportExecutiveReportToWord } from '../utils/wordExport.ts';
+import {
+  SCHOOL_PRINT_LEVEL_PRESETS,
+  SchoolPrintLevelPreset,
+} from '../utils/examSheetConfig.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 interface ExecutiveReportViewProps {
   students: Student[];
@@ -59,6 +64,9 @@ export const ExecutiveReportView: React.FC<ExecutiveReportViewProps> = ({
     return withResults?.id || exams[0]?.id || '';
   });
   const [exportStatus, setExportStatus] = useState<string | null>(null);
+  const [schoolLevelPreset, setSchoolLevelPreset] = useState<SchoolPrintLevelPreset>(
+    SCHOOL_PRINT_LEVEL_PRESETS[3]
+  );
 
   const periodLabel = useMemo(() => {
     if (periodMode === 'monthly') {
@@ -317,6 +325,11 @@ export const ExecutiveReportView: React.FC<ExecutiveReportViewProps> = ({
           </div>
         </div>
 
+        <SchoolPrintLevelSelector
+          currentSchoolTitle={schoolLevelPreset.schoolTitle}
+          onSelectPreset={setSchoolLevelPreset}
+        />
+
         {exportStatus && (
           <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -331,10 +344,10 @@ export const ExecutiveReportView: React.FC<ExecutiveReportViewProps> = ({
         <div className="flex items-start justify-between text-xs pb-4 border-b-2 border-slate-900">
           <div className="space-y-0.5">
             <div className="font-moul text-[11px]">ក្រសួងអប់រំ យុវជន និងកីឡា</div>
-            <div>មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តកំពង់ចាម</div>
+            <div>{schoolLevelPreset.departmentTitle}</div>
             <div>ការិយាល័យអប់រំ យុវជន និងកីឡា ស្រុកស្ទឹងត្រង់</div>
             <div className="font-moul text-[11px] text-blue-950">
-              វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+              {schoolLevelPreset.schoolTitle}
             </div>
           </div>
           <img
@@ -637,7 +650,7 @@ export const ExecutiveReportView: React.FC<ExecutiveReportViewProps> = ({
             <div>
               <div>ស្ទឹងត្រង់, {formatKhmerDate(today)}</div>
               <div className="font-moul text-[11px] text-blue-950 mt-1">
-                នាយកវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់
+                {schoolLevelPreset.directorTitle}
               </div>
             </div>
             <div className="text-slate-400">........................................</div>

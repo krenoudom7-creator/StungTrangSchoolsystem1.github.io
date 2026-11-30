@@ -442,7 +442,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
               <span className="w-2 h-2 rounded-full bg-emerald-600 -ml-4"></span>
               <span className="text-xs font-semibold text-blue-900 uppercase tracking-wider">
-                ❖ វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · ប្រព័ន្ធកត់ត្រាវត្តមាន និងអវត្តមាន
+                ❖ បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ · ប្រព័ន្ធកត់ត្រាវត្តមាន និងអវត្តមាន
               </span>
               {isToday ? (
                 <span className="px-2.5 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-full">
@@ -800,9 +800,25 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
         </div>
 
         {/* Table */}
-        <div className="overflow-x-auto p-3">
-          <table className="w-full border-collapse border border-black text-xs text-black bg-white">
-            <thead>
+        <div className="overflow-x-auto p-1.5 sm:p-3">
+          <table className="w-full border-collapse border border-black text-[11px] sm:text-xs text-black bg-white">
+            <thead className="md:hidden">
+              <tr>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold w-8">
+                  ល.រ
+                </th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1.5 text-left font-bold">
+                  ឈ្មោះសិស្ស
+                </th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold w-8">
+                  ភេទ
+                </th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1.5 text-center font-bold">
+                  វត្តមាន
+                </th>
+              </tr>
+            </thead>
+            <thead className="hidden md:table-header-group">
               <tr>
                 <th rowSpan={2} className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-12">
                   ល.រ
@@ -854,37 +870,49 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                     }`}
                   >
                     {/* Index */}
-                    <td className="border border-black py-2 px-2 text-center font-english tabular-nums">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2 text-center font-english tabular-nums text-[10px] sm:text-xs">
                       {String(index + 1).padStart(3, '0')}
                     </td>
 
-                    {/* Student ID */}
-                    <td className="border border-black py-2 px-2.5 text-center font-english font-medium">
+                    {/* Student ID (desktop/tablet) */}
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center font-english font-medium">
                       {student.studentId}
                     </td>
 
                     {/* Name & Photo */}
-                    <td className="border border-black py-2 px-3">
-                      <div className="flex items-center gap-2">
+                    <td className="border border-black py-1.5 px-1.5 sm:py-2 sm:px-3 min-w-[100px] sm:min-w-0">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
                         <img
                           src={safeAvatar(student.photo)}
                           alt={student.khmerName}
-                          className="w-7 h-7 rounded-full object-cover border border-slate-300 shrink-0"
+                          className="hidden sm:block w-7 h-7 rounded-full object-cover border border-slate-300 shrink-0"
                         />
-                        <div>
-                          <div className="font-semibold text-black">{student.khmerName}</div>
-                          <div className="text-[10px] text-slate-500 font-sans">{student.latinName}</div>
+                        <div className="min-w-0">
+                          <div className="font-semibold text-black text-[11px] sm:text-xs leading-tight">
+                            {student.khmerName}
+                          </div>
+                          <div className="hidden md:block text-[10px] text-slate-500 font-sans">
+                            {student.latinName}
+                          </div>
+                          <div className="md:hidden text-[9px] text-slate-500 mt-0.5 flex items-center gap-1 flex-wrap leading-tight">
+                            <span className="font-english">{student.studentId}</span>
+                            {monthTotalAbsent > 0 && (
+                              <span className="text-rose-700 font-semibold">
+                                · ច្បាប់ {monthExcused}/ឥត {monthUnexcused}
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </td>
 
                     {/* Gender */}
-                    <td className="border border-black py-2 px-2 text-center font-medium">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2 text-center font-medium text-[11px] sm:text-xs">
                       {getShortKhmerGender(student.gender)}
                     </td>
 
-                    {/* Monthly Absence Summary Badge */}
-                    <td className="py-3 px-3 text-center">
+                    {/* Monthly Absence Summary Badge (desktop/tablet) */}
+                    <td className="hidden md:table-cell border border-black py-3 px-3 text-center">
                       {monthTotalAbsent === 0 ? (
                         <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700">
                           ០ ដង
@@ -899,13 +927,13 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                     </td>
 
                     {/* 5-State Selector Buttons */}
-                    <td className="py-3 px-3">
-                      <div className="flex items-center gap-1.5 flex-wrap">
+                    <td className="border border-black py-1.5 px-1 sm:py-3 sm:px-3">
+                      <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap">
                         {/* 1. Present */}
                         <button
                           type="button"
                           onClick={() => handleSetStatus(student.id, 'present')}
-                          className={`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-all cursor-pointer ${
+                          className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md sm:rounded-lg transition-all cursor-pointer ${
                             current.status === 'present'
                               ? 'bg-emerald-600 text-white shadow-xs font-semibold'
                               : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800'
@@ -918,7 +946,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetStatus(student.id, 'absent_permission')}
-                          className={`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-all cursor-pointer ${
+                          className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md sm:rounded-lg transition-all cursor-pointer ${
                             current.status === 'absent_permission'
                               ? 'bg-amber-500 text-white shadow-xs font-semibold'
                               : 'bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-800'
@@ -931,7 +959,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetStatus(student.id, 'absent_no_permission')}
-                          className={`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                          className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md sm:rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
                             current.status === 'absent_no_permission'
                               ? 'bg-rose-600 text-white shadow-xs font-semibold animate-pulse'
                               : 'bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-800'
@@ -939,7 +967,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                         >
                           <span>ឥតច្បាប់</span>
                           {current.status === 'absent_no_permission' && (
-                            <span className="text-[9px] bg-rose-700 px-1 rounded-sm">Alert</span>
+                            <span className="hidden sm:inline text-[9px] bg-rose-700 px-1 rounded-sm">Alert</span>
                           )}
                         </button>
 
@@ -947,7 +975,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetStatus(student.id, 'late')}
-                          className={`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-all cursor-pointer ${
+                          className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md sm:rounded-lg transition-all cursor-pointer ${
                             current.status === 'late'
                               ? 'bg-orange-500 text-white shadow-xs font-semibold'
                               : 'bg-slate-100 text-slate-700 hover:bg-orange-50 hover:text-orange-800'
@@ -960,7 +988,7 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSetStatus(student.id, 'early_leave')}
-                          className={`px-2.5 py-1 text-[11px] font-medium rounded-lg transition-all cursor-pointer ${
+                          className={`px-1.5 py-0.5 sm:px-2.5 sm:py-1 text-[10px] sm:text-[11px] font-medium rounded-md sm:rounded-lg transition-all cursor-pointer ${
                             current.status === 'early_leave'
                               ? 'bg-purple-600 text-white shadow-xs font-semibold'
                               : 'bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-800'
@@ -969,10 +997,26 @@ export const AttendanceView: React.FC<AttendanceViewProps> = ({
                           ចេញមុន
                         </button>
                       </div>
+
+                      {current.status !== 'present' && (
+                        <div className="md:hidden mt-1.5">
+                          <input
+                            type="text"
+                            placeholder="មូលហេតុ..."
+                            value={current.reason}
+                            onChange={(e) => handleSetReason(student.id, e.target.value)}
+                            className={`w-full text-[11px] px-2 py-1 rounded-md border focus:outline-hidden ${
+                              isUnexcused
+                                ? 'border-rose-300 bg-rose-50/50 text-rose-900'
+                                : 'border-slate-200 bg-white text-slate-800'
+                            }`}
+                          />
+                        </div>
+                      )}
                     </td>
 
-                    {/* Reason input */}
-                    <td className="py-3 px-3">
+                    {/* Reason input (desktop/tablet) */}
+                    <td className="hidden md:table-cell border border-black py-3 px-3">
                       <input
                         type="text"
                         placeholder={

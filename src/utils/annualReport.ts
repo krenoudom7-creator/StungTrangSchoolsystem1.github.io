@@ -32,7 +32,7 @@ export const DEFAULT_ANNUAL_HEADER_CONFIG: AnnualPrintHeaderConfig = {
   kingdomTitle: 'ព្រះរាជាណាចក្រកម្ពុជា',
   mottoTitle: 'ជាតិ សាសនា ព្រះមហាក្សត្រ',
   departmentTitle: 'មន្ទីរអប់រំ យុវជន និងកីឡា ខេត្តកំពង់ចាម',
-  schoolTitle: 'វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+  schoolTitle: 'បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
   officeTitle: '',
   reportTitle: 'តារាងលទ្ធផលពិន្ទុសិស្សប្រចាំឆ្នាំ',
   classLabelOverride: '',
@@ -40,7 +40,7 @@ export const DEFAULT_ANNUAL_HEADER_CONFIG: AnnualPrintHeaderConfig = {
   showOrnamentDivider: true,
   showSummaryRow: false,
   showSignatures: false,
-  directorTitle: 'នាយកវិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+  directorTitle: 'នាយកបឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
   teacherTitle: 'គ្រូទទួលបន្ទុកប្រចាំថ្នាក់',
   locationDateText: 'ស្ទឹងត្រង់ ថ្ងៃទី...... ខែ............ ឆ្នាំ២០២៦',
 };

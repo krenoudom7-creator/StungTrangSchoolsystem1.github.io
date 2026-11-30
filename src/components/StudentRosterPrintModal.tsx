@@ -23,6 +23,7 @@ import {
 } from '../utils/examSheetConfig.ts';
 import { exportStudentListToExcel } from '../utils/excelExport.ts';
 import { exportStudentListToWord } from '../utils/wordExport.ts';
+import { SchoolPrintLevelSelector } from './SchoolPrintLevelSelector.tsx';
 
 interface StudentRosterPrintModalProps {
   isOpen: boolean;
@@ -237,6 +238,19 @@ export const StudentRosterPrintModal: React.FC<StudentRosterPrintModalProps> = (
             </button>
           </div>
         </div>
+
+        {/* School Level Quick Selector */}
+        <SchoolPrintLevelSelector
+          currentSchoolTitle={headerConfig.schoolTitle}
+          onSelectPreset={(preset) =>
+            updateHeader({
+              schoolTitle: preset.schoolTitle,
+              departmentTitle: preset.departmentTitle,
+              directorTitle: preset.directorTitle,
+            })
+          }
+          className="mb-4"
+        />
 
         {/* Editable Header Panel */}
         {showHeaderEditor && (

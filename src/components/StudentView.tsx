@@ -427,9 +427,26 @@ export const StudentView: React.FC<StudentViewProps> = ({
           </div>
         )}
 
-        <div className="overflow-x-auto p-3">
-          <table className="w-full border-collapse border border-black text-xs text-black bg-white">
-            <thead>
+        <div className="overflow-x-auto p-1.5 sm:p-3">
+          <table className="w-full border-collapse border border-black text-[11px] sm:text-xs text-black bg-white">
+            <thead className="md:hidden">
+              <tr>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold w-7">
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.length === filteredStudents.length && filteredStudents.length > 0}
+                    onChange={handleToggleSelectAll}
+                    className="w-3.5 h-3.5 rounded border-slate-300 text-blue-900 focus:ring-blue-900 cursor-pointer"
+                    title="ជ្រើសរើសទាំងអស់"
+                  />
+                </th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold w-8">ល.រ</th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1.5 text-left font-bold">ឈ្មោះសិស្ស</th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold w-8">ភេទ</th>
+                <th className="border border-black bg-[#ffff00] py-1.5 px-1 text-center font-bold">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <thead className="hidden md:table-header-group">
               <tr>
                 <th rowSpan={2} className="border border-black bg-[#ffff00] py-2 px-2 text-center font-bold w-10">
                   <input
@@ -471,50 +488,56 @@ export const StudentView: React.FC<StudentViewProps> = ({
                       selectedIds.includes(student.id) ? 'bg-blue-50/70 hover:bg-blue-50' : 'hover:bg-amber-50/40'
                     }`}
                   >
-                    <td className="border border-black py-2 px-2 text-center">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2 text-center">
                       <input
                         type="checkbox"
                         checked={selectedIds.includes(student.id)}
                         onChange={() => handleToggleSelect(student.id)}
-                        className="w-4 h-4 rounded border-slate-300 text-blue-900 focus:ring-blue-900 cursor-pointer"
+                        className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded border-slate-300 text-blue-900 focus:ring-blue-900 cursor-pointer"
                       />
                     </td>
-                    <td className="border border-black py-2 px-2 text-center font-english tabular-nums">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2 text-center font-english tabular-nums text-[10px] sm:text-xs">
                       {String(idx + 1).padStart(3, '0')}
                     </td>
-                    <td className="border border-black py-2 px-2.5 text-center font-english font-bold">
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center font-english font-bold">
                       {student.studentId}
                     </td>
-                    <td className="border border-black py-2 px-3">
-                      <div className="flex items-center gap-2">
+                    <td className="border border-black py-1.5 px-1.5 sm:py-2 sm:px-3 min-w-[105px] sm:min-w-0">
+                      <div className="flex items-center gap-1.5 sm:gap-2">
                         <img
                           src={safeAvatar(student.photo)}
                           alt={student.khmerName}
-                          className="w-7 h-7 rounded-full object-cover border border-slate-300 shrink-0"
+                          className="hidden sm:block w-7 h-7 rounded-full object-cover border border-slate-300 shrink-0"
                         />
-                        <div>
-                          <div className="font-bold text-black">{student.khmerName}</div>
-                          <div className="text-[10px] text-slate-500">{student.latinName}</div>
+                        <div className="min-w-0">
+                          <div className="font-bold text-black text-[11px] sm:text-xs leading-tight">
+                            {student.khmerName}
+                          </div>
+                          <div className="hidden md:block text-[10px] text-slate-500">{student.latinName}</div>
+                          <div className="md:hidden text-[9px] text-slate-500 mt-0.5 leading-tight truncate">
+                            <span className="font-english">{student.studentId}</span>
+                            {targetClass?.name ? ` · ${targetClass.name}` : ''}
+                          </div>
                         </div>
                       </div>
                     </td>
-                    <td className="border border-black py-2 px-2 text-center font-medium">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2 text-center font-medium text-[11px] sm:text-xs">
                       {getShortKhmerGender(student.gender)}
                     </td>
-                    <td className="border border-black py-2 px-2.5 text-center">{student.dob}</td>
-                    <td className="border border-black py-2 px-2.5 text-center font-medium text-blue-900">{targetClass?.name}</td>
-                    <td className="border border-black py-2 px-2.5">
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center">{student.dob}</td>
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center font-medium text-blue-900">{targetClass?.name}</td>
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5">
                       <div className="text-black font-medium">{student.parentName}</div>
                       <div className="text-[10px] text-slate-500">({student.parentRelationship})</div>
                     </td>
-                    <td className="border border-black py-2 px-2.5 text-center font-english">{student.parentPhone}</td>
-                    <td className="border border-black py-2 px-2.5 text-center">
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center font-english">{student.parentPhone}</td>
+                    <td className="hidden md:table-cell border border-black py-2 px-2.5 text-center">
                       <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">
                         {student.status}
                       </span>
                     </td>
-                    <td className="border border-black py-2 px-2.5 text-right">
-                      <div className="flex items-center justify-end gap-1">
+                    <td className="border border-black py-1.5 px-1 sm:py-2 sm:px-2.5 text-right">
+                      <div className="flex items-center justify-end gap-0.5 sm:gap-1">
                         <button
                           type="button"
                           onClick={() => {
@@ -522,7 +545,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                             setIsCertModalOpen(true);
                           }}
                           title="ចេញលិខិតបញ្ជាក់ការសិក្សា"
-                          className="p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
+                          className="p-1 sm:p-1.5 text-indigo-600 hover:text-indigo-800 hover:bg-indigo-50 rounded-lg transition-colors cursor-pointer"
                         >
                           <FileCheck className="w-3.5 h-3.5" />
                         </button>
@@ -530,7 +553,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                           type="button"
                           onClick={() => setIsIdCardModalOpen(true)}
                           title="បោះពុម្ពកាតសិស្ស"
-                          className="p-1.5 text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
+                          className="hidden sm:inline-flex p-1.5 text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer"
                         >
                           <CreditCard className="w-3.5 h-3.5" />
                         </button>
@@ -538,7 +561,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                           type="button"
                           onClick={() => setViewingStudent(student)}
                           title="មើលព័ត៌មានលម្អិត"
-                          className="p-1.5 text-slate-500 hover:text-blue-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="p-1 sm:p-1.5 text-slate-500 hover:text-blue-900 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                         </button>
@@ -546,7 +569,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                           type="button"
                           onClick={() => handleOpenEdit(student)}
                           title="កែប្រែ"
-                          className="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="p-1 sm:p-1.5 text-slate-500 hover:text-amber-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                         >
                           <Edit className="w-3.5 h-3.5" />
                         </button>
@@ -554,7 +577,7 @@ export const StudentView: React.FC<StudentViewProps> = ({
                           type="button"
                           onClick={() => setDeleteConfirmStudent(student)}
                           title="លុប"
-                          className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="p-1 sm:p-1.5 text-slate-500 hover:text-rose-600 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
