@@ -101,7 +101,7 @@ interface SchoolAiChatPanelProps {
   onNavigate?: (tab: NavTab) => void;
 }
 
-const CHAT_STORAGE_PREFIX = 'sths_ai_chat_v1_';
+const CHAT_STORAGE_PREFIX = 'stungtrang_pshs_ai_chat_v1_';
 
 function readChatHistory(storageKey: string): SchoolAiChatMessage[] {
   try {

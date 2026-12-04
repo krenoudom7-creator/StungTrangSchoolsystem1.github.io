@@ -21,7 +21,7 @@ export interface ExamPrintHeaderConfig {
   locationLabel: string;
 }
 
-export const EXAM_PRINT_HEADER_KEY = 'sths_monthly_semester_print_header_v1';
+export const EXAM_PRINT_HEADER_KEY = 'stungtrang_pshs_monthly_semester_print_header_v1';
 
 export interface SchoolPrintLevelPreset {
   id: 'primary' | 'lower_secondary' | 'high_school' | 'combined';

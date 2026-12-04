@@ -73,7 +73,7 @@ function extractYouTubeId(url?: string): string | null {
 }
 
 // Lightweight IndexedDB helper for persisting uploaded local video files without overflowing localStorage
-const IDB_NAME = 'stungtrang_hs_media_db';
+const IDB_NAME = 'stungtrang_pshs_media_db';
 const IDB_STORE = 'banner_videos';
 
 function openMediaDb(): Promise<IDBDatabase> {
@@ -369,7 +369,7 @@ export const HeroBannerCarousel: React.FC<HeroBannerCarouselProps> = ({
 
   const handleResetDefaults = () => {
     if (confirm('តើអ្នកពិតជាចង់កំណត់ផ្ទាំង Banner ទាំងអស់ទៅសភាពដើមវិញមែនទេ?')) {
-      localStorage.removeItem('stungtrang_hs_db_v1');
+      localStorage.removeItem('stungtrang_pshs_db_v1');
       window.location.reload();
     }
   };

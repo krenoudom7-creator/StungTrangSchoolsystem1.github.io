@@ -67,7 +67,7 @@ export interface SchoolCertificateStandard {
   customLogoUrl: string;
 }
 
-const STORAGE_KEY = 'stungtrang_hs_certificate_standard_v1';
+const STORAGE_KEY = 'stungtrang_pshs_certificate_standard_v1';
 
 const DEFAULT_STANDARD: SchoolCertificateStandard = {
   frameColorStyle: 'original_red_gold',

@@ -7,7 +7,7 @@ export interface ThemeSettings {
   customBgImage: string | null;
 }
 
-export const THEME_STORAGE_KEY = 'sths_theme_settings_v1';
+export const THEME_STORAGE_KEY = 'stungtrang_pshs_theme_settings_v1';
 
 export const DEFAULT_THEME_SETTINGS: ThemeSettings = {
   theme: 'light',

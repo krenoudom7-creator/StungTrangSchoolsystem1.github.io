@@ -397,7 +397,7 @@ export function getNavItemMeta(tab: NavTab): {
   return { item, group };
 }
 
-const OPEN_GROUPS_KEY = 'sths_sidebar_open_groups_v1';
+const OPEN_GROUPS_KEY = 'stungtrang_pshs_sidebar_open_groups_v1';
 
 interface SidebarProps {
   currentTab: NavTab;

@@ -95,9 +95,9 @@ import {
 } from './firebaseSync.ts';
 import { parseVerificationInput, sanitizeCodeSegment } from '../utils/qrVerification.ts';
 
-const DB_KEY = 'stungtrang_hs_db_v1';
-const AUTH_SESSION_KEY = 'stungtrang_hs_auth_session';
-const LOGGED_OUT_KEY = 'stungtrang_hs_logged_out';
+const DB_KEY = 'stungtrang_pshs_db_v1';
+const AUTH_SESSION_KEY = 'stungtrang_pshs_auth_session';
+const LOGGED_OUT_KEY = 'stungtrang_pshs_logged_out';
 
 export interface SchoolDatabase {
   systemAccessCode: string; // The single universal login passcode for all users
@@ -764,7 +764,7 @@ class StorageService {
   private loadOfflineSyncMeta(): void {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
-        const raw = window.localStorage.getItem('stungtrang_hs_offline_sync_meta');
+        const raw = window.localStorage.getItem('stungtrang_pshs_offline_sync_meta');
         if (raw) {
           const parsed = JSON.parse(raw);
           this.offlinePendingCount = Math.max(0, Number(parsed?.pendingCount) || 0);
@@ -780,7 +780,7 @@ class StorageService {
     try {
       if (typeof window !== 'undefined' && window.localStorage) {
         window.localStorage.setItem(
-          'stungtrang_hs_offline_sync_meta',
+          'stungtrang_pshs_offline_sync_meta',
           JSON.stringify({
             pendingCount: this.offlinePendingCount,
             lastSyncedAt: this.offlineLastSyncedAt,
@@ -1301,6 +1301,88 @@ class StorageService {
           });
           return { next: Array.from(map.values()), updated };
         };
+
+        const deletedSetForCore = this.getDeletedSet();
+        if (Array.isArray(st.classes) && st.classes.length > 0) {
+          const clsMap = new Map<string, SchoolClass>();
+          this.db.classes.forEach((c) => {
+            if (!this.isClassDeleted(c)) clsMap.set(c.id, c);
+          });
+          let clsUpdated = false;
+          st.classes.forEach((c: SchoolClass) => {
+            if (!c || !c.id || this.isClassDeleted(c)) return;
+            const existing = clsMap.get(c.id);
+            if (!existing || JSON.stringify(existing) !== JSON.stringify(c)) {
+              clsMap.set(c.id, c);
+              clsUpdated = true;
+            }
+          });
+          if (clsUpdated) {
+            this.db.classes = Array.from(clsMap.values());
+            changed = true;
+          }
+        }
+
+        if (Array.isArray(st.students) && st.students.length > 0) {
+          const stuMap = new Map<string, Student>();
+          this.db.students.forEach((s) => {
+            if (!this.isStudentDeleted(s)) stuMap.set(s.id, s);
+          });
+          let stuUpdated = false;
+          st.students.forEach((s: Student) => {
+            if (!s || !s.id || this.isStudentDeleted(s)) return;
+            const existing = stuMap.get(s.id);
+            if (!existing || JSON.stringify(existing) !== JSON.stringify(s)) {
+              stuMap.set(s.id, s);
+              stuUpdated = true;
+            }
+          });
+          if (stuUpdated) {
+            this.db.students = Array.from(stuMap.values());
+            this.reconcileClassesAndStudents(false);
+            changed = true;
+          }
+        }
+
+        if (Array.isArray(st.teachers) && st.teachers.length > 0) {
+          const tchMap = new Map<string, Teacher>();
+          this.db.teachers.forEach((t) => {
+            if (!this.isTeacherDeleted(t)) tchMap.set(t.id, t);
+          });
+          let tchUpdated = false;
+          st.teachers.forEach((t: Teacher) => {
+            if (!t || !t.id || this.isTeacherDeleted(t)) return;
+            const existing = tchMap.get(t.id);
+            if (!existing || JSON.stringify(existing) !== JSON.stringify(t)) {
+              tchMap.set(t.id, t);
+              tchUpdated = true;
+            }
+          });
+          if (tchUpdated) {
+            this.db.teachers = Array.from(tchMap.values());
+            changed = true;
+          }
+        }
+
+        if (Array.isArray(st.examResults) && st.examResults.length > 0) {
+          const exMap = new Map<string, ExamResult>();
+          this.db.examResults.forEach((r) => {
+            if (!deletedSetForCore.has(r.studentId)) exMap.set(r.id, r);
+          });
+          let exUpdated = false;
+          st.examResults.forEach((r: ExamResult) => {
+            if (!r || !r.id || deletedSetForCore.has(r.studentId)) return;
+            const existing = exMap.get(r.id);
+            if (!existing || JSON.stringify(existing) !== JSON.stringify(r)) {
+              exMap.set(r.id, r);
+              exUpdated = true;
+            }
+          });
+          if (exUpdated) {
+            this.db.examResults = Array.from(exMap.values());
+            changed = true;
+          }
+        }
 
         const ehMerge = mergeArrayById(this.db.enrollmentHistory, st.enrollmentHistory);
         if (ehMerge.updated) {

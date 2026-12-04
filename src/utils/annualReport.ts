@@ -25,8 +25,8 @@ export interface AnnualPrintHeaderConfig {
   locationDateText: string;
 }
 
-export const ANNUAL_HEADER_STORAGE_KEY = 'sths_annual_result_header_v1';
-export const ANNUAL_REMARKS_STORAGE_KEY = 'sths_annual_result_remarks_v1';
+export const ANNUAL_HEADER_STORAGE_KEY = 'stungtrang_pshs_annual_result_header_v1';
+export const ANNUAL_REMARKS_STORAGE_KEY = 'stungtrang_pshs_annual_result_remarks_v1';
 
 export const DEFAULT_ANNUAL_HEADER_CONFIG: AnnualPrintHeaderConfig = {
   kingdomTitle: 'ព្រះរាជាណាចក្រកម្ពុជា',

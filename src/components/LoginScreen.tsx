@@ -50,7 +50,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   // Quick fill is ONLY available if a user has previously logged in on this browser
   const [rememberedUser, setRememberedUser] = useState<RememberedUser | null>(() => {
     try {
-      const saved = localStorage.getItem('stungtrang_hs_remembered_login');
+      const saved = localStorage.getItem('stungtrang_pshs_remembered_login');
       return saved ? JSON.parse(saved) : null;
     } catch {
       return null;
@@ -80,7 +80,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
           role: authenticatedUser.role,
           avatar: authenticatedUser.avatar,
         };
-        localStorage.setItem('stungtrang_hs_remembered_login', JSON.stringify(toRemember));
+        localStorage.setItem('stungtrang_pshs_remembered_login', JSON.stringify(toRemember));
         setRememberedUser(toRemember);
       } catch (err) {
         console.warn('Could not save remembered login:', err);
@@ -137,7 +137,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   };
 
   const handleClearRemembered = () => {
-    localStorage.removeItem('stungtrang_hs_remembered_login');
+    localStorage.removeItem('stungtrang_pshs_remembered_login');
     setRememberedUser(null);
   };
 

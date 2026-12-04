@@ -107,7 +107,7 @@ export default function App() {
   });
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('sths_desktop_sidebar_collapsed') === 'true';
+      return localStorage.getItem('stungtrang_pshs_desktop_sidebar_collapsed') === 'true';
     } catch {
       return false;
     }
@@ -117,7 +117,7 @@ export default function App() {
     setIsSidebarCollapsed((prev) => {
       const next = !prev;
       try {
-        localStorage.setItem('sths_desktop_sidebar_collapsed', String(next));
+        localStorage.setItem('stungtrang_pshs_desktop_sidebar_collapsed', String(next));
       } catch {
         // ignore
       }

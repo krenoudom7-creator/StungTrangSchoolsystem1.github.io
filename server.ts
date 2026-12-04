@@ -35,14 +35,14 @@ const firebaseConfig = JSON.parse(
 const firebaseApp = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 const db = getFirestore(firebaseApp, firebaseConfig.firestoreDatabaseId);
 
-// Isolated Firestore collections for Samdech Techo Hun Sen Stung Trang High School
+// Isolated Firestore collections for Samdech Techo Hun Sen Stung Trang Primary & High School
 const COLLECTIONS = {
-  USERS: 'sths_users',
-  STUDENTS: 'sths_students',
-  TEACHERS: 'sths_teachers',
-  CLASSES: 'sths_classes',
-  ATTENDANCE: 'sths_attendanceRecords',
-  VERIFICATIONS: 'sths_verifications',
+  USERS: 'stungtrang_pshs_users',
+  STUDENTS: 'stungtrang_pshs_students',
+  TEACHERS: 'stungtrang_pshs_teachers',
+  CLASSES: 'stungtrang_pshs_classes',
+  ATTENDANCE: 'stungtrang_pshs_attendanceRecords',
+  VERIFICATIONS: 'stungtrang_pshs_verifications',
 } as const;
 
 const QR_VERIFY_SECRET = (process.env.QR_VERIFY_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
@@ -299,8 +299,8 @@ async function startServer() {
         status: 'online',
       },
       centralDatabase: {
-        name: 'Google Firebase Firestore Cloud Database (Isolated STHS Namespace)',
-        databaseId: 'sths-isolated-collections',
+        name: 'Google Firebase Firestore Cloud Database (Isolated Stung Trang PSHS Namespace)',
+        databaseId: 'stungtrang-pshs-isolated-collections',
         status: dbStatus,
         error: dbError,
       },
@@ -311,10 +311,10 @@ async function startServer() {
   app.get('/api/health', (req, res) => {
     res.json({
       status: 'online',
-      school: 'វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
-      system: 'Samdech Techo Hun Sen Stung Trang High School Management System',
+      school: 'បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់',
+      system: 'Samdech Techo Hun Sen Stung Trang Primary & High School Management System',
       version: '5.0.0',
-      database: 'Firebase Firestore Cloud Database Connected (STHS Isolated)',
+      database: 'Firebase Firestore Cloud Database Connected (Stung Trang PSHS Isolated)',
       timestamp: new Date().toISOString(),
       platform: 'Full-Stack Express + React + Firebase Cloud DB',
     });
@@ -806,7 +806,28 @@ async function startServer() {
   // Central Multi-User State Synchronization API (/api/sync/state)
   // Ensures all Users across all accounts/browsers/tabs see identical attendance & school data
   // -------------------------------------------------------------
-  let sharedServerState: Record<string, any> | null = null;
+  const SERVER_STATE_FILE = path.join(__dirname, '.stungtrang_pshs_server_state.json');
+  let sharedServerState: Record<string, any> | null = (() => {
+    try {
+      if (fs.existsSync(SERVER_STATE_FILE)) {
+        const parsed = JSON.parse(fs.readFileSync(SERVER_STATE_FILE, 'utf8'));
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {
+      // ignore corrupted local cache
+    }
+    return null;
+  })();
+
+  const persistServerStateToDisk = () => {
+    try {
+      if (sharedServerState) {
+        fs.writeFileSync(SERVER_STATE_FILE, JSON.stringify(sharedServerState), 'utf8');
+      }
+    } catch {
+      // ignore disk write warning
+    }
+  };
 
   app.get('/api/sync/state', async (req, res) => {
     try {
@@ -985,6 +1006,8 @@ async function startServer() {
             updatedAt: Date.now(),
           };
         }
+
+        persistServerStateToDisk();
 
         res.json({
           success: true,
@@ -1835,9 +1858,9 @@ async function startServer() {
     },
   ];
 
-  const examFilesDir = path.join(process.cwd(), 'uploads', 'exam-bank');
+  const examFilesDir = path.join(process.cwd(), 'uploads', 'stungtrang-pshs-exam-bank');
   fs.mkdirSync(examFilesDir, { recursive: true });
-  const knowledgeFilesDir = path.join(process.cwd(), 'uploads', 'ai-knowledge');
+  const knowledgeFilesDir = path.join(process.cwd(), 'uploads', 'stungtrang-pshs-ai-knowledge');
   fs.mkdirSync(knowledgeFilesDir, { recursive: true });
 
   const LOOKUP_AI_FUNCTION_DECLARATIONS: FunctionDeclaration[] = [
@@ -2097,7 +2120,7 @@ async function startServer() {
     (fn) => fn.name !== 'lookup_class_performance'
   );
 
-  const DOC_EXTRACTS_CACHE_FILE = path.join(__dirname, '.sths_doc_extracts.json');
+  const DOC_EXTRACTS_CACHE_FILE = path.join(__dirname, '.stungtrang_pshs_doc_extracts.json');
   const docExtractsCache: Record<string, { text: string; fileName: string; extractedAt: string }> = (() => {
     try {
       if (fs.existsSync(DOC_EXTRACTS_CACHE_FILE)) {
@@ -2967,7 +2990,7 @@ async function startServer() {
   }
 
   // Persistent Server AI Memory (Custom School Knowledge Policies, Real Uploaded Documents, & Cloud-Synced Chat Threads)
-  const AI_MEMORY_FILE = path.join(__dirname, '.sths_ai_memory.json');
+  const AI_MEMORY_FILE = path.join(__dirname, '.stungtrang_pshs_ai_memory.json');
   interface AiSchoolPolicy {
     id: string;
     title: string;

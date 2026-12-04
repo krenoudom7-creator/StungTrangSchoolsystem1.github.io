@@ -698,5 +698,178 @@ service cloud.firestore {
       allow update: if isValidId(attemptId) && (isAdmin() || isValidQuizAttempt(incoming()));
       allow delete: if isValidId(attemptId);
     }
+
+    // =========================================================================
+    // Isolated Collections for Samdech Techo Hun Sen Stung Trang Primary & High School
+    // បឋមសិក្សា និង វិទ្យាល័យសម្ដេចតេជោហ៊ុនសែនស្ទឹងត្រង់ (stungtrang_pshs_*)
+    // Completely separated from Toul Sambour school (sths_*)
+    // =========================================================================
+    match /stungtrang_pshs_users/{userId} {
+      allow get, list: if true;
+      allow create: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow update: if isValidId(userId) && (isAdmin() || isValidUser(incoming()));
+      allow delete: if isValidId(userId);
+    }
+
+    match /stungtrang_pshs_students/{studentId} {
+      allow get, list: if true;
+      allow create: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow update: if isValidId(studentId) && (isAdmin() || isValidStudent(incoming()));
+      allow delete: if isValidId(studentId);
+    }
+
+    match /stungtrang_pshs_teachers/{teacherId} {
+      allow get, list: if true;
+      allow create: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow update: if isValidId(teacherId) && (isAdmin() || isValidTeacher(incoming()));
+      allow delete: if isValidId(teacherId);
+    }
+
+    match /stungtrang_pshs_classes/{classId} {
+      allow get, list: if true;
+      allow create: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow update: if isValidId(classId) && (isAdmin() || isValidClass(incoming()));
+      allow delete: if isValidId(classId);
+    }
+
+    match /stungtrang_pshs_attendanceRecords/{recordId} {
+      allow get, list: if true;
+      allow create: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow update: if isValidId(recordId) && (isAdmin() || isValidAttendanceRecord(incoming()));
+      allow delete: if isValidId(recordId);
+    }
+
+    match /stungtrang_pshs_examResults/{resultId} {
+      allow get, list: if true;
+      allow create: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow update: if isValidId(resultId) && (isAdmin() || isValidExamResult(incoming()));
+      allow delete: if isValidId(resultId);
+    }
+
+    match /stungtrang_pshs_enrollmentHistory/{historyId} {
+      allow get, list: if true;
+      allow create: if isValidId(historyId) && (isAdmin() || isValidEnrollmentHistory(incoming()));
+      allow update: if isValidId(historyId) && (isAdmin() || isValidEnrollmentHistory(incoming()));
+      allow delete: if isValidId(historyId);
+    }
+
+    match /stungtrang_pshs_teacherAttendance/{recordId} {
+      allow get, list: if true;
+      allow create: if isValidId(recordId) && (isAdmin() || isValidTeacherAttendance(incoming()));
+      allow update: if isValidId(recordId) && (isAdmin() || isValidTeacherAttendance(incoming()));
+      allow delete: if isValidId(recordId);
+    }
+
+    match /stungtrang_pshs_holidays/{holidayId} {
+      allow get, list: if true;
+      allow create: if isValidId(holidayId) && (isAdmin() || isValidSchoolHoliday(incoming()));
+      allow update: if isValidId(holidayId) && (isAdmin() || isValidSchoolHoliday(incoming()));
+      allow delete: if isValidId(holidayId);
+    }
+
+    match /stungtrang_pshs_leaveRequests/{requestId} {
+      allow get, list: if true;
+      allow create: if isValidId(requestId) && (isAdmin() || isValidLeaveRequest(incoming()));
+      allow update: if isValidId(requestId) && (isAdmin() || isValidLeaveRequest(incoming()));
+      allow delete: if isValidId(requestId);
+    }
+
+    match /stungtrang_pshs_libraryBooks/{bookId} {
+      allow get, list: if true;
+      allow create: if isValidId(bookId) && (isAdmin() || isValidLibraryBook(incoming()));
+      allow update: if isValidId(bookId) && (isAdmin() || isValidLibraryBook(incoming()));
+      allow delete: if isValidId(bookId);
+    }
+
+    match /stungtrang_pshs_borrowRecords/{borrowId} {
+      allow get, list: if true;
+      allow create: if isValidId(borrowId) && (isAdmin() || isValidBorrowRecord(incoming()));
+      allow update: if isValidId(borrowId) && (isAdmin() || isValidBorrowRecord(incoming()));
+      allow delete: if isValidId(borrowId);
+    }
+
+    match /stungtrang_pshs_examRooms/{roomId} {
+      allow get, list: if true;
+      allow create: if isValidId(roomId) && (isAdmin() || isValidExamRoomPlan(incoming()));
+      allow update: if isValidId(roomId) && (isAdmin() || isValidExamRoomPlan(incoming()));
+      allow delete: if isValidId(roomId);
+    }
+
+    match /stungtrang_pshs_verifications/{verifyId} {
+      allow get, list: if true;
+      allow create: if isValidId(verifyId) && (isAdmin() || isValidVerificationRecord(incoming()));
+      allow update: if isValidId(verifyId) && (isAdmin() || isValidVerificationRecord(incoming()));
+      allow delete: if isValidId(verifyId);
+    }
+
+    match /stungtrang_pshs_announcements/{announcementId} {
+      allow get, list: if true;
+      allow create: if isValidId(announcementId) && (isAdmin() || isValidAnnouncement(incoming()));
+      allow update: if isValidId(announcementId) && (isAdmin() || isValidAnnouncement(incoming()));
+      allow delete: if isValidId(announcementId);
+    }
+
+    match /stungtrang_pshs_scholarships/{scholarshipId} {
+      allow get, list: if true;
+      allow create: if isValidId(scholarshipId) && (isAdmin() || isValidScholarshipRecord(incoming()));
+      allow update: if isValidId(scholarshipId) && (isAdmin() || isValidScholarshipRecord(incoming()));
+      allow delete: if isValidId(scholarshipId);
+    }
+
+    match /stungtrang_pshs_ptMeetings/{meetingId} {
+      allow get, list: if true;
+      allow create: if isValidId(meetingId) && (isAdmin() || isValidParentTeacherMeeting(incoming()));
+      allow update: if isValidId(meetingId) && (isAdmin() || isValidParentTeacherMeeting(incoming()));
+      allow delete: if isValidId(meetingId);
+    }
+
+    match /stungtrang_pshs_gradeAppeals/{appealId} {
+      allow get, list: if true;
+      allow create: if isValidId(appealId) && (isAdmin() || isValidGradeAppealRequest(incoming()));
+      allow update: if isValidId(appealId) && (isAdmin() || isValidGradeAppealRequest(incoming()));
+      allow delete: if isValidId(appealId);
+    }
+
+    match /stungtrang_pshs_clubs/{clubId} {
+      allow get, list: if true;
+      allow create: if isValidId(clubId) && (isAdmin() || isValidSchoolClub(incoming()));
+      allow update: if isValidId(clubId) && (isAdmin() || isValidSchoolClub(incoming()));
+      allow delete: if isValidId(clubId);
+    }
+
+    match /stungtrang_pshs_clubAchievements/{achievementId} {
+      allow get, list: if true;
+      allow create: if isValidId(achievementId) && (isAdmin() || isValidClubAchievement(incoming()));
+      allow update: if isValidId(achievementId) && (isAdmin() || isValidClubAchievement(incoming()));
+      allow delete: if isValidId(achievementId);
+    }
+
+    match /stungtrang_pshs_gateLogs/{logId} {
+      allow get, list: if true;
+      allow create: if isValidId(logId) && (isAdmin() || isValidGateScanLog(incoming()));
+      allow update: if isValidId(logId) && (isAdmin() || isValidGateScanLog(incoming()));
+      allow delete: if isValidId(logId);
+    }
+
+    match /stungtrang_pshs_examPapers/{paperId} {
+      allow get, list: if true;
+      allow create: if isValidId(paperId) && (isAdmin() || isValidExamPaperItem(incoming()));
+      allow update: if isValidId(paperId) && (isAdmin() || isValidExamPaperItem(incoming()));
+      allow delete: if isValidId(paperId);
+    }
+
+    match /stungtrang_pshs_quizzes/{quizId} {
+      allow get, list: if true;
+      allow create: if isValidId(quizId) && (isAdmin() || isValidOnlineQuiz(incoming()));
+      allow update: if isValidId(quizId) && (isAdmin() || isValidOnlineQuiz(incoming()));
+      allow delete: if isValidId(quizId);
+    }
+
+    match /stungtrang_pshs_quizAttempts/{attemptId} {
+      allow get, list: if true;
+      allow create: if isValidId(attemptId) && (isAdmin() || isValidQuizAttempt(incoming()));
+      allow update: if isValidId(attemptId) && (isAdmin() || isValidQuizAttempt(incoming()));
+      allow delete: if isValidId(attemptId);
+    }
   }
 }

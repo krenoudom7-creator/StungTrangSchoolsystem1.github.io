@@ -471,7 +471,7 @@ export const UserManualView: React.FC<UserManualViewProps> = ({
     'ch-8': true,
   }));
 
-  const checklistStorageKey = `sths_manual_checklist_${currentUser.role}`;
+  const checklistStorageKey = `stungtrang_pshs_manual_checklist_${currentUser.role}`;
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>(() => {
     try {
       const raw = localStorage.getItem(checklistStorageKey);

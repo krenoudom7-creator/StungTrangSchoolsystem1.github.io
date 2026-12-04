@@ -492,103 +492,103 @@
     }
   },
   "firestore": {
-    "/sths_users/{userId}": {
+    "/stungtrang_pshs_users/{userId}": {
       "schema": "User",
-      "description": "System user profiles for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "System user profiles for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
     "/admins/{adminId}": {
       "schema": "User",
       "description": "School administrators"
     },
-    "/sths_students/{studentId}": {
+    "/stungtrang_pshs_students/{studentId}": {
       "schema": "Student",
-      "description": "Enrolled students for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Enrolled students for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_teachers/{teacherId}": {
+    "/stungtrang_pshs_teachers/{teacherId}": {
       "schema": "Teacher",
-      "description": "Teachers for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Teachers for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_classes/{classId}": {
+    "/stungtrang_pshs_classes/{classId}": {
       "schema": "SchoolClass",
-      "description": "Classes for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Classes for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_attendanceRecords/{recordId}": {
+    "/stungtrang_pshs_attendanceRecords/{recordId}": {
       "schema": "AttendanceRecord",
-      "description": "Daily attendance logs for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Daily attendance logs for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_examResults/{resultId}": {
+    "/stungtrang_pshs_examResults/{resultId}": {
       "schema": "ExamResult",
-      "description": "Exam performance records for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Exam performance records for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_enrollmentHistory/{historyId}": {
+    "/stungtrang_pshs_enrollmentHistory/{historyId}": {
       "schema": "EnrollmentHistory",
-      "description": "Promotion and transfer records for Samdech Techo Hun Sen Stung Trang High School"
+      "description": "Promotion and transfer records for Samdech Techo Hun Sen Stung Trang Primary & High School"
     },
-    "/sths_teacherAttendance/{recordId}": {
+    "/stungtrang_pshs_teacherAttendance/{recordId}": {
       "schema": "TeacherAttendanceRecord",
       "description": "Teacher attendance and substitution records"
     },
-    "/sths_holidays/{holidayId}": {
+    "/stungtrang_pshs_holidays/{holidayId}": {
       "schema": "SchoolHoliday",
       "description": "School and national holidays calendar"
     },
-    "/sths_leaveRequests/{requestId}": {
+    "/stungtrang_pshs_leaveRequests/{requestId}": {
       "schema": "LeaveRequest",
       "description": "Student and teacher online leave requests"
     },
-    "/sths_libraryBooks/{bookId}": {
+    "/stungtrang_pshs_libraryBooks/{bookId}": {
       "schema": "LibraryBook",
       "description": "Library book and equipment catalog"
     },
-    "/sths_borrowRecords/{borrowId}": {
+    "/stungtrang_pshs_borrowRecords/{borrowId}": {
       "schema": "BorrowRecord",
       "description": "Library book borrowing and return logs"
     },
-    "/sths_examRooms/{roomId}": {
+    "/stungtrang_pshs_examRooms/{roomId}": {
       "schema": "ExamRoomPlan",
       "description": "Exam room seating assignments and proctors"
     },
-    "/sths_verifications/{verifyId}": {
+    "/stungtrang_pshs_verifications/{verifyId}": {
       "schema": "VerificationRecord",
       "description": "Issued QR verification records for school ID cards and official certificates"
     },
-    "/sths_announcements/{announcementId}": {
+    "/stungtrang_pshs_announcements/{announcementId}": {
       "schema": "Announcement",
       "description": "School noticeboard announcements and bulletins"
     },
-    "/sths_scholarships/{scholarshipId}": {
+    "/stungtrang_pshs_scholarships/{scholarshipId}": {
       "schema": "ScholarshipRecord",
       "description": "Student scholarship and financial aid tracking"
     },
-    "/sths_ptMeetings/{meetingId}": {
+    "/stungtrang_pshs_ptMeetings/{meetingId}": {
       "schema": "ParentTeacherMeeting",
       "description": "Parent-teacher conference appointments and summaries"
     },
-    "/sths_gradeAppeals/{appealId}": {
+    "/stungtrang_pshs_gradeAppeals/{appealId}": {
       "schema": "GradeAppealRequest",
       "description": "Student grade review and appeal requests"
     },
-    "/sths_clubs/{clubId}": {
+    "/stungtrang_pshs_clubs/{clubId}": {
       "schema": "SchoolClub",
       "description": "STEM, Olympiad, and extracurricular school clubs"
     },
-    "/sths_clubAchievements/{achievementId}": {
+    "/stungtrang_pshs_clubAchievements/{achievementId}": {
       "schema": "ClubAchievement",
       "description": "Competition achievements and medals earned by clubs and olympiad students"
     },
-    "/sths_gateLogs/{logId}": {
+    "/stungtrang_pshs_gateLogs/{logId}": {
       "schema": "GateScanLog",
       "description": "Smart school gate QR/barcode check-in and check-out logs"
     },
-    "/sths_examPapers/{paperId}": {
+    "/stungtrang_pshs_examPapers/{paperId}": {
       "schema": "ExamPaperItem",
       "description": "Digital exam bank papers and answer keys"
     },
-    "/sths_quizzes/{quizId}": {
+    "/stungtrang_pshs_quizzes/{quizId}": {
       "schema": "OnlineQuiz",
       "description": "Online auto-graded MCQ quizzes"
     },
-    "/sths_quizAttempts/{attemptId}": {
+    "/stungtrang_pshs_quizAttempts/{attemptId}": {
       "schema": "QuizAttempt",
       "description": "Student quiz attempt history and scores"
     }
